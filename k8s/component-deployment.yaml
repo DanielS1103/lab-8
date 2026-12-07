@@ -1,0 +1,85 @@
+# Laboratory 8 — §6.1 Deployment Manifest
+#
+# Aqui se configuran dos de los cuatro sub-patrones del patron Cluster:
+#
+#   REPLICATION  -> spec.replicas: 4 instancias identicas corriendo a la vez.
+#                   El controlador ReplicaSet reconcilia continuamente el
+#                   estado deseado (4) contra el estado real.
+#
+#   HOT SPARE    -> las 4 replicas estan vivas y sirviendo trafico. No hay
+#                   primario ni standby: no hay arranque en frio cuando una
+#                   cae. La anti-afinidad reparte las instancias calientes
+#                   entre nodos fisicos distintos, de modo que un unico fallo
+#                   de hardware no puede tumbarlas todas.
+#
+# Desviaciones respecto al enunciado (justificadas en el README):
+#   - resources.requests: el worker de Azure (B1s) tiene 1 GB de RAM; sin
+#     requests el scheduler no tiene criterio para repartir.
+#   - readinessProbe: es lo que saca a un pod del pool de endpoints en cuanto
+#     deja de estar sano. Sin ella, kube-proxy seguiria enrutando hacia pods
+#     que ya estan terminando y la afirmacion "el servicio nunca se cae"
+#     seria falsa.
+#   - NODE_NAME via downward API: permite evidenciar en la respuesta HTTP que
+#     el nodo remoto en la nube entra al pool de balanceo.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: component-deployment
+  labels:
+    app: reliability-component
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: reliability-component
+  template:
+    metadata:
+      labels:
+        app: reliability-component
+    spec:
+      affinity:
+        podAntiAffinity:
+          # Empuja los pods hacia nodos distintos (Hot Spare entre nodos).
+          # 'preferred' no bloquea el scheduling si solo hay un nodo libre:
+          # es una preferencia, no un requisito duro.
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values: ["reliability-component"]
+                topologyKey: "kubernetes.io/hostname"
+      containers:
+        - name: component
+          image: DOCKERHUB_USER/reliability-component:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+              name: http
+          env:
+            # Downward API: el pod descubre en que nodo lo programaron.
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "192Mi"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10

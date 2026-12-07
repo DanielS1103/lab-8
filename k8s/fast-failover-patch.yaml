@@ -1,0 +1,41 @@
+# Laboratory 8 — Variante de failover rapido (experimento sobre §8.1)
+#
+# PROBLEMA QUE DEMUESTRA ESTE PATCH
+# El enunciado (§8.1) afirma que al caer un nodo los pods se reprograman "en
+# aproximadamente 40 segundos". Con los valores por defecto eso es FALSO, y la
+# confusion viene de mezclar dos temporizadores independientes:
+#
+#   1. node-monitor-grace-period (40 s, en kube-controller-manager)
+#      -> el nodo pasa a NotReady y recibe el taint
+#         node.kubernetes.io/unreachable:NoExecute
+#
+#   2. tolerationSeconds (300 s por defecto, inyectado automaticamente en
+#      TODOS los pods por el admission controller DefaultTolerationSeconds)
+#      -> el pod tolera ese taint 5 minutos mas antes de ser desalojado
+#
+#   Resultado real con defaults: ~40 s hasta NotReady, ~5 min 40 s hasta que
+#   los pods se reprograman. Lo medimos en docs/evidence/ y esta en el README.
+#
+# Este patch baja la tolerancia a 20 s para demostrar que el tiempo de
+# recuperacion es un PARAMETRO DE DISENO ajustable, no una constante del
+# sistema. El trade-off es clasico en reliability: bajarlo acelera la
+# recuperacion pero aumenta el riesgo de desalojar pods sanos ante una
+# particion de red transitoria (un "falso positivo" de fallo).
+#
+# USO:
+#   kubectl patch deployment component-deployment --patch-file fast-failover-patch.yaml
+#
+# REVERTIR:
+#   kubectl apply -f component-deployment.yaml
+spec:
+  template:
+    spec:
+      tolerations:
+        - key: "node.kubernetes.io/not-ready"
+          operator: "Exists"
+          effect: "NoExecute"
+          tolerationSeconds: 20
+        - key: "node.kubernetes.io/unreachable"
+          operator: "Exists"
+          effect: "NoExecute"
+          tolerationSeconds: 20

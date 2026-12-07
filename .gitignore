@@ -1,0 +1,30 @@
+# Kubeconfig: contiene certificados de cliente con acceso total al cluster.
+.kube/
+*.kubeconfig
+kubeconfig*
+
+# Credenciales
+*.pem
+*.key
+.env
+tailscale-authkey*
+
+# Artefactos de VirtualBox
+*.vdi
+*.vbox
+*.vbox-prev
+*.iso
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# SO
+Thumbs.db
+.DS_Store
+
+# Imagen exportada (via sin registro): ~230 MB, no va al repositorio
+dist/
+*.tar
