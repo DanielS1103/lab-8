@@ -1,0 +1,7 @@
+$ kubectl get pods -o wide
+
+NAME                                    READY   STATUS    RESTARTS   AGE     IP           NODE          NOMINATED NODE   READINESS GATES
+component-deployment-6d8c7d657b-9ffl8   1/1     Running   0          4m20s   10.42.0.39   machine-a     <none>           <none>
+component-deployment-6d8c7d657b-gvbkh   1/1     Running   0          4m20s   10.42.0.38   machine-a     <none>           <none>
+component-deployment-6d8c7d657b-kjgv5   1/1     Running   0          4m20s   10.42.1.29   machine-b     <none>           <none>
+component-deployment-6d8c7d657b-xq656   1/1     Running   0          4m20s   10.42.2.9    cloud-azure   <none>           <none>

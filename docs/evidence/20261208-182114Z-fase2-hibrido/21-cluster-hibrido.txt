@@ -1,0 +1,16 @@
+$ kubectl get deployment component-deployment -o jsonpath=... creationTimestamp
+   (el MISMO Deployment de la Fase 1: NO se reaplico nada)
+2026-12-08T01:09:43Z
+
+$ kubectl get nodes -o wide
+NAME          STATUS   ROLES           AGE   VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+cloud-azure   Ready    <none>          23m   v1.37.3+k3s1   100.113.21.69   <none>        Ubuntu 24.04.5 LTS   7.0.0-1020-azure (arm64)    containerd://2.3.7-k3s1
+machine-a     Ready    control-plane   17h   v1.37.3+k3s1   192.168.56.10   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1
+machine-b     Ready    <none>          17h   v1.37.3+k3s1   192.168.56.11   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1
+
+$ kubectl get pods -o wide   (ANTES de tocar nada)
+NAME                                   READY   STATUS    RESTARTS      AGE   IP           NODE        NOMINATED NODE   READINESS GATES
+component-deployment-b764f6758-bpnm9   1/1     Running   1 (76m ago)   16h   10.42.1.21   machine-b   <none>           <none>
+component-deployment-b764f6758-d4nnd   1/1     Running   2 (75m ago)   16h   10.42.0.27   machine-a   <none>           <none>
+component-deployment-b764f6758-lnh4m   1/1     Running   2 (75m ago)   16h   10.42.0.31   machine-a   <none>           <none>
+component-deployment-b764f6758-rrxrq   1/1     Running   1 (76m ago)   16h   10.42.1.22   machine-b   <none>           <none>

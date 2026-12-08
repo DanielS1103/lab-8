@@ -15,11 +15,11 @@ Se desplegó y operó un **clúster Kubernetes (k3s)** con el fin de identificar
 evidenciar el **patrón arquitectural Cluster** y sus cuatro sub-patrones internos:
 *Replication*, *Hot Spare*, *Service Discovery* e *Internal Load Balancing*.
 
-El laboratorio se planteó en dos fases. La **Fase 1 —dos nodos sobre una LAN privada— está
-completa y es la que sustenta toda la evidencia de este informe**. La **Fase 2** (§9 del
-enunciado, marcada allí como opcional) extiende el clúster con un tercer nodo en Azure unido
-por VPN; está íntegramente preparada —scripts e imagen multi-arquitectura incluidos— pero
-**pendiente de ejecución** a falta de las cuentas de Azure y Tailscale
+El laboratorio se planteó en dos fases y **ambas se ejecutaron**. La **Fase 1** levantó dos
+nodos sobre una LAN privada y sustenta la evidencia de los experimentos de fallo. La **Fase 2**
+(§9 del enunciado, marcada allí como opcional) extendió el mismo clúster con un tercer nodo en
+**Azure, a 4 500 km, unido por VPN WireGuard** y con **CPU de otra arquitectura** (ARM64 frente
+a x86-64), sin reinstalar nada y sin tocar ni el Deployment ni el Service
 ([§7.6](#76-clúster-híbrido-con-el-nodo-en-la-nube)).
 
 Sobre el clúster se desplegó un componente HTTP replicado 4 veces, se observó el
@@ -39,6 +39,14 @@ no los ~40 s que afirma el enunciado. Durante casi seis minutos el sistema respo
 perfectamente mientras estaba degradado y era vulnerable a un segundo fallo. Se repitió el
 experimento con `tolerationSeconds: 20` para mostrar que ese tiempo es un **parámetro de
 diseño ajustable**, no una constante del sistema.
+
+**Resultado de la Fase 2.** El reparto del balanceador pasó a incluir el nodo remoto —`machine-a`
+107, `machine-b` 53, `cloud-azure` 40 de 200 peticiones, 0 fallos— **sin que ningún manifiesto
+mencione la nube ni la arquitectura de CPU**. El clúster no solo abstrae la ubicación de los
+nodos: abstrae también su arquitectura ([§8.10](#810-la-vm-del-enunciado-no-se-puede-crear-en-azure-for-students-trampa-del-proveedor)).
+El hallazgo más útil de esta fase es, sin embargo, negativo: un nodo puede salir `Ready` con la
+red de pods completamente rota, de modo que `kubectl get nodes` **no sirve como criterio de
+éxito** ([§8.11](#811-un-nodo-ready-no-significa-un-clúster-sano-hallazgo-propio)).
 
 Adicionalmente se documentan las **imprecisiones del enunciado** detectadas durante la
 ejecución —tres de ellas impiden que el laboratorio funcione o inducen conclusiones
@@ -65,6 +73,12 @@ lo declara y a la evidencia que lo demuestra.
 Los dos primeros se configuran en el **Deployment**; los dos últimos en el **Service**. Esa
 separación es exactamente la que muestran las vistas arquitecturales de la sección siguiente.
 
+Los cuatro se ejercitaron además sobre una topología **híbrida y heterogénea** —dos nodos
+locales x86-64 y uno remoto ARM64 unido por VPN— sin cambiar una sola línea de los dos
+manifiestos ([§7.6](#76-clúster-híbrido-con-el-nodo-en-la-nube)). Que los mismos cuatro
+mecanismos sigan funcionando sin saber nada de la ubicación ni de la arquitectura de los nodos
+es la propiedad que el patrón Cluster promete.
+
 ---
 
 ## 3. Vista de Despliegue
@@ -72,10 +86,10 @@ separación es exactamente la que muestran las vistas arquitecturales de la secc
 *Esta vista evidencia **Replication** y **Hot Spare**: muestra dónde está materialmente cada
 réplica y por qué la pérdida de una máquina no puede llevarse todas.*
 
-> El nodo `cloud-azure` y el plano del tailnet corresponden a la **Fase 2**, preparada pero
-> aún no ejecutada ([§7.6](#76-clúster-híbrido-con-el-nodo-en-la-nube)). Se incluyen en la
-> vista porque son la topología objetivo del diseño; toda la evidencia de §7 proviene de la
-> Fase 1, con `machine-a` y `machine-b`.
+> El nodo `cloud-azure` y el plano del tailnet corresponden a la **Fase 2, ejecutada**
+> ([§7.6](#76-clúster-híbrido-con-el-nodo-en-la-nube)). Los experimentos de fallo de §7.2 a
+> §7.5 se midieron sobre la topología de dos nodos de la Fase 1, que es la que esta vista
+> contiene si se omite `cloud-azure`.
 
 ```mermaid
 flowchart TB
@@ -83,7 +97,7 @@ flowchart TB
 
     subgraph MA["<b>machine-a</b> · control plane + worker"]
         direction TB
-        MAIP["VM Ubuntu 24.04 · 2 vCPU / 2.5 GB<br/>LAN 192.168.56.10 · tailnet 100.x.x.a"]
+        MAIP["VM Ubuntu 24.04 · 2 vCPU / 2.5 GB<br/>LAN 192.168.56.10 · tailnet 100.120.100.88"]
         API["kube-apiserver :6443"]
         CTRL["controller-manager<br/><i>ReplicaSet controller</i><br/>+ scheduler"]
         CORE["CoreDNS"]
@@ -94,14 +108,14 @@ flowchart TB
 
     subgraph MB["<b>machine-b</b> · worker"]
         direction TB
-        MBIP["VM Ubuntu 24.04 · 1 vCPU / 1.5 GB<br/>LAN 192.168.56.11 · tailnet 100.x.x.b"]
+        MBIP["VM Ubuntu 24.04 · 1 vCPU / 1.5 GB<br/>LAN 192.168.56.11 · tailnet 100.103.95.51"]
         KPB["kube-proxy · iptables"]
         PB1["pod reliability-component"]
     end
 
-    subgraph AZ["<b>cloud-azure</b> · worker remoto"]
+    subgraph AZ["<b>cloud-azure</b> · worker remoto (aarch64)"]
         direction TB
-        AZIP["Azure Standard_B1s · 1 vCPU / 1 GB<br/>tailnet 100.x.x.c"]
+        AZIP["Azure Standard_B2pts_v2 · <b>ARM64</b><br/>2 vCPU / 1 GB · northcentralus<br/>tailnet 100.113.21.69"]
         KPC["kube-proxy · iptables"]
         PC1["pod reliability-component"]
     end
@@ -123,11 +137,25 @@ instancias** — que es, literalmente, la propiedad que el patrón Cluster prome
 colocando pods en él en vez de dejarlos `Pending`. Es una preferencia de distribución, no una
 restricción dura; prioriza disponibilidad sobre pureza de la distribución.
 
-**Sobre las dos redes.** El clúster atraviesa dos planos de red distintos (LAN host-only y
-tailnet WireGuard) y sin embargo es un único clúster homogéneo. Los tres nodos se unieron con
-el **mismo script** ([`scripts/20-join-tailnet.sh`](scripts/20-join-tailnet.sh)), lo que
-evidencia la afirmación del enunciado §9: *el clúster no distingue entre nodos locales y
-remotos*.
+**Sobre las dos redes.** El clúster atraviesa dos planos de red distintos y sin embargo es un
+único clúster. Conviene separarlos porque el enunciado los trata como uno solo y ahí está la
+mitad de las dificultades de la Fase 2:
+
+| Plano | Quién habla | Por dónde va | Qué flag lo gobierna |
+|---|---|---|---|
+| **Control** | kubelet ↔ apiserver | LAN para los nodos locales, tailnet para el remoto | `--node-ip`, `--advertise-address`, `--tls-san` |
+| **Datos** | pod ↔ pod (VXLAN) | **tailnet, los tres nodos** | `--flannel-iface tailscale0` |
+
+Los nodos locales conservan su `node-ip` de LAN, de modo que el `kubeconfig` del equipo Windows
+siguió funcionando sin cambios y no hizo falta instalar Tailscale en Windows. El plano de datos,
+en cambio, se movió **entero** al tailnet: es la única forma de que un pod de Bogotá y uno de
+Chicago se vean, y es justo el flag que el enunciado omite
+([§8.1](#81-92-omite---flannel-ifacetailscale0-bloqueante)).
+
+Los tres nodos se unieron con el **mismo script**
+([`scripts/31-join-tailnet-inplace.sh`](scripts/31-join-tailnet-inplace.sh), parametrizado solo
+por `ROLE`), lo que evidencia la afirmación del enunciado §9: *el clúster no distingue entre
+nodos locales y remotos*.
 
 ---
 
@@ -375,31 +403,65 @@ kubectl get pods -o wide
 
 ### 6.3. Fase 2 — extensión a la nube
 
-Crear una VM `Standard_B1s` con Ubuntu Server 24.04 en Azure (basta con el puerto 22 abierto:
-todo el tráfico del clúster viaja por el tailnet, que se establece con conexiones salientes).
+```powershell
+winget install Microsoft.AzureCLI
+az login
+.\scripts\30-create-azure-vm.ps1            # descubre SKU, region e imagen; imprime la IP publica
+```
+
+El script **descubre** la SKU en vez de fijarla, y no es sobreingeniería: ver
+[§8.10](#810-la-vm-del-enunciado-no-se-puede-crear-en-azure-for-students-trampa-del-proveedor).
+Resultado real en esta ejecución:
+
+| | valor |
+|---|---|
+| suscripción | `Azure for Students` (no la institucional) |
+| región | `northcentralus` |
+| SKU | `Standard_B2pts_v2` — **ARM64**, 2 vCPU / 1 GB |
+| imagen | `Canonical:ubuntu-24_04-lts:server-arm64:latest` |
+
+Después, el **mismo** script en los tres nodos:
 
 ```bash
-# En machine-a
-ROLE=server bash ~/lab8/20-join-tailnet.sh        # imprime el NUEVO token
+# machine-a (control plane)
+ROLE=server TS_AUTHKEY=tskey-auth-xxxxx bash ~/31-join-tailnet-inplace.sh
 
-# En machine-b y en la VM de Azure — exactamente el mismo comando
-ROLE=agent SERVER_TS_IP=<ip-tailscale-de-machine-a> K3S_TOKEN='<nuevo-token>' \
-    bash ~/lab8/20-join-tailnet.sh
+# machine-b
+ROLE=agent  TS_AUTHKEY=tskey-auth-xxxxx bash ~/31-join-tailnet-inplace.sh
+
+# cloud-azure
+ROLE=cloud  TS_AUTHKEY=tskey-auth-xxxxx \
+  SERVER_TS_IP=<ip-tailscale-de-machine-a> K3S_TOKEN='<token>' \
+  bash ~/31-join-tailnet-inplace.sh
 ```
 
-```powershell
-# El uninstall de §9.2 vacía el datastore: hay que reaplicar los manifiestos
-.\scripts\get-kubeconfig.ps1 -SshUser <usuario> -ServerIp <ip-tailscale-de-machine-a>
-kubectl apply -f k8s/
-kubectl get nodes -o wide
+```bash
+# La verificacion que de verdad importa (§8.11): el ping no basta
+bash scripts/32-verify-pod-network.sh
 ```
+
+> **Cuenta de Tailscale.** Tailscale agrupa las cuentas por **dominio de correo**: entrar con
+> un correo institucional mete el nodo en el tailnet de la institución, que puede estar lleno
+> o sin facturación activa (`The <dominio> tailnet has reached the maximum number of users`).
+> Hay que registrarse con una cuenta **personal** (Google o GitHub), que crea un tailnet propio
+> con 100 dispositivos gratis.
+
+> **Coste.** Al terminar, borrar todo para no consumir crédito:
+> ```powershell
+> az group delete --name lab8-reliability --yes --no-wait
+> ```
+
 
 ---
 
 ## 7. Evidencia
 
 > Las capturas en bruto están en [`docs/evidence/`](docs/evidence/), generadas con
-> [`scripts/collect-evidence.sh`](scripts/collect-evidence.sh).
+> [`scripts/collect-evidence.sh`](scripts/collect-evidence.sh). Tres lotes:
+> [`…-fase1-lan`](docs/evidence/20261208-011249Z-fase1-lan/) (estado inicial y experimentos),
+> [`…-fase1-final`](docs/evidence/20261208-013711Z-fase1-final/) (tras los fallos) y
+> [`…-fase2-hibrido`](docs/evidence/20261208-182114Z-fase2-hibrido/) (clúster con el nodo en la
+> nube). Los ficheros `19-` a `27-` del último lote se capturaron a mano con los scripts `3x`.
 
 ### 7.0. Estado del clúster
 
@@ -764,30 +826,142 @@ sobreviva **al menos una instancia caliente** y que el balanceador se entere a t
 
 ### 7.6. Clúster híbrido con el nodo en la nube
 
-> **Estado: pendiente de ejecución.** Requiere dos cuentas que aún no están creadas: *Azure
-> for Students* (crédito de USD 100, sin tarjeta de crédito, incluye 750 h/mes de VM B1s) y
-> *Tailscale* (gratis, hasta 100 dispositivos). Todo lo demás ya está listo:
-> [`scripts/20-join-tailnet.sh`](scripts/20-join-tailnet.sh) —el **mismo** script para los
-> tres nodos— y la imagen `danielxp13/reliability-component:v1` publicada en Docker Hub para
-> `linux/amd64` **y** `linux/arm64`, de modo que la arquitectura de la VM de Azure es
-> irrelevante.
+Evidencia en [`docs/evidence/20261208-182114Z-fase2-hibrido/`](docs/evidence/20261208-182114Z-fase2-hibrido/).
 
-Una vez creada la VM, la evidencia a capturar es:
+#### 7.6.1. El clúster de la Fase 1 sigue siendo el mismo
 
-```bash
-kubectl get nodes -o wide                      # 3 nodos Ready, uno con IP 100.x.x.x
-bash scripts/loadtest.sh http://<ip-tailscale-machine-a>:30080 200
-bash scripts/collect-evidence.sh fase2-hibrido
-```
-
-Lo que debe demostrar: `cloud-azure` aparece en el reparto por nodo del `loadtest` **sin que
-se haya tocado ni el Deployment ni el Service**. Ese es el punto del §9 del enunciado — el
-clúster no distingue entre un nodo a 2 metros por cable y uno a 8 000 km por WireGuard: para
-el scheduler y para kube-proxy son la misma clase de recurso.
+El enunciado §9.2 manda desinstalar k3s en todos los nodos. No se hizo: se reconfiguró **en
+caliente** ([§8.4](#84-92-y-94-se-contradicen-inconsistencia-interna)). La prueba de que no se
+reaplicó nada es la fecha de creación del Deployment, 17 horas anterior:
 
 ```
-(pendiente de ejecución)
+$ kubectl get deployment component-deployment -o jsonpath=... creationTimestamp
+2026-12-08T01:09:43Z
+
+$ kubectl get nodes -o wide
+NAME          STATUS   ROLES           AGE   VERSION        INTERNAL-IP     OS-IMAGE             KERNEL-VERSION
+cloud-azure   Ready    <none>          29m   v1.37.3+k3s1   100.113.21.69   Ubuntu 24.04.5 LTS   7.0.0-1020-azure (arm64)
+machine-a     Ready    control-plane   17h   v1.37.3+k3s1   192.168.56.10   Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)
+machine-b     Ready    <none>          17h   v1.37.3+k3s1   192.168.56.11   Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)
 ```
+
+Dos cosas que leer en esa tabla. La `INTERNAL-IP` del nodo remoto es una **IP del tailnet**
+(`100.64.0.0/10`), no una IP enrutable: el nodo no tiene ninguna dirección por la que machine-a
+pueda alcanzarlo salvo a través de la VPN. Y la columna `KERNEL-VERSION` dice **`arm64`** en un
+clúster cuyos otros dos nodos son `amd64`
+([§8.10](#810-la-vm-del-enunciado-no-se-puede-crear-en-azure-for-students-trampa-del-proveedor)).
+
+Ficheros: [`21-cluster-hibrido.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/21-cluster-hibrido.txt),
+[`01-nodes.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/01-nodes.txt).
+
+#### 7.6.2. La red de pods, verificada de verdad
+
+Este paso es el que separa «parece que funciona» de «funciona», y por eso tiene su propio
+script ([`scripts/32-verify-pod-network.sh`](scripts/32-verify-pod-network.sh)). El motivo está
+en [§8.11](#811-un-nodo-ready-no-significa-un-clúster-sano-hallazgo-propio): los tres nodos
+salían `Ready` mientras la red de pods estaba rota.
+
+```
+[2/4] MTU efectiva dentro de cada pod
+      cloud-azure    eth0 MTU = 1230
+      machine-a      eth0 MTU = 1230
+      machine-b      eth0 MTU = 1230
+      OK: la MTU es la misma en todos los nodos
+
+[3/4] Conectividad pod a pod (ping entre todos los pares)      -> 6/6 OK
+[4/4] Transferencia TCP de 1024 KB entre nodos distintos
+      machine-a      -> cloud-azure    1048576 bytes  OK
+      machine-b      -> cloud-azure    1048576 bytes  OK
+      cloud-azure    -> machine-a      1048576 bytes  OK
+      machine-b      -> machine-a      1048576 bytes  OK
+      cloud-azure    -> machine-b      1048576 bytes  OK
+      machine-a      -> machine-b      1048576 bytes  OK
+
+=== Veredicto ===
+  RED DE PODS CORRECTA entre todos los nodos, incluidos los paquetes grandes.
+```
+
+El 1230 no es un número arbitrario: `tailscale0` tiene MTU 1280 y flannel encapsula en VXLAN,
+que resta 50 bytes. Que coincida en los tres nodos es lo que garantiza que ningún extremo emita
+paquetes que el otro no pueda recibir. La transferencia de 1 MB está ahí porque **el ping no
+detecta un fallo de MTU**: con 64 bytes pasa siempre.
+
+Fichero: [`20-red-de-pods.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/20-red-de-pods.txt).
+
+#### 7.6.3. El criterio de éxito del §9.4: el nodo remoto entra al pool de balanceo
+
+Sin tocar el Deployment ni el Service, basta recrear los pods para que el scheduler use el
+nuevo nodo. Después, 200 peticiones contra el **mismo** `NodePort` de siempre,
+`http://192.168.56.10:30080`:
+
+```
+=== Reparto por POD (Replication + Load Balancing) ===
+    57  component-deployment-6d8c7d657b-gvbkh     machine-a
+    53  component-deployment-6d8c7d657b-kjgv5     machine-b
+    50  component-deployment-6d8c7d657b-9ffl8     machine-a
+    40  component-deployment-6d8c7d657b-xq656     cloud-azure
+
+=== Reparto por NODO (Hot Spare entre nodos) ===
+   107  machine-a
+    53  machine-b
+    40  cloud-azure
+
+=== Resumen ===
+  peticiones OK   : 200/200
+  fallidas        : 0
+  pods distintos  : 4
+  nodos distintos : 3
+```
+
+Y la respuesta HTTP lo dice en texto, porque el pod publica su nodo por *downward API*
+([§8.6](#86-mejoras-aplicadas-al-manifiesto)):
+
+```json
+{"message":"Hello from the cluster!","host":"component-deployment-6d8c7d657b-xq656","node":"cloud-azure"}
+```
+
+**Esto es el §9.4 del enunciado, verificado.** El cliente apunta a una IP de la LAN de
+VirtualBox; una de cada cinco respuestas la genera un proceso en un servidor ARM de Microsoft
+en Illinois, y el cliente no tiene forma de notarlo. Ningún manifiesto del repositorio menciona
+Azure, ni el tailnet, ni la arquitectura de CPU: el nodo remoto entró al pool porque para el
+scheduler y para kube-proxy es **un recurso más del mismo tipo**.
+
+Ficheros: [`25-curl-hibrido.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/25-curl-hibrido.txt),
+[`26-loadtest-hibrido.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/26-loadtest-hibrido.txt).
+
+#### 7.6.4. Lo que la abstracción no puede ocultar: la latencia
+
+El clúster abstrae la ubicación del nodo, pero no la física. Medido desde `machine-a`:
+
+| Destino | Ruta | RTT medio |
+|---|---|---|
+| `machine-b` 192.168.56.11 | LAN host-only | **1,06 ms** |
+| `machine-b` 100.103.95.51 | tailnet (misma máquina, otra ruta) | 19,3 ms |
+| `cloud-azure` 100.113.21.69 | tailnet, Bogotá → Illinois | **121,8 ms** |
+
+```
+$ tailscale status
+100.120.100.88  machine-a    linux  -
+100.113.21.69   cloud-azure  linux  active; direct 65.52.233.11:41641
+100.103.95.51   machine-b    linux  active; direct 192.168.56.11:41641
+```
+
+Hay tres lecturas arquitecturales en esa tabla:
+
+1. **115× más latencia** hacia el nodo remoto. El balanceo de kube-proxy es aleatorio y
+   **ciego a la latencia**: no prefiere el pod cercano, así que ~20 % de las peticiones pagan
+   120 ms extra. Un clúster realmente multirregión necesita *topology aware routing*
+   (`service.kubernetes.io/topology-mode: Auto`), que es exactamente la pieza que el patrón
+   Cluster **no** incluye y que esta topología hace visible.
+2. La conexión a `cloud-azure` es **`direct`**, no por relay: WireGuard perforó el NAT y el
+   tráfico no pasa por servidores de Tailscale. La VPN no es un intermediario en el camino de
+   datos; solo lo fue durante el establecimiento.
+3. La fila de `machine-b` muestra que Tailscale eligió como ruta directa **la propia LAN
+   host-only** (`direct 192.168.56.11:41641`). El sobrecoste de 1 ms a 19 ms es el cifrado
+   WireGuard más la encapsulación, no un desvío geográfico — y es el precio que paga **todo**
+   el tráfico pod-a-pod del clúster por haber movido el plano de datos al tailnet.
+
+Fichero: [`27-latencia.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/27-latencia.txt).
 
 ---
 
@@ -868,9 +1042,27 @@ continuación:
 Tras el uninstall no existe ningún deployment al que no haya que hacerle cambios: hay que
 volver a aplicarlo entero.
 
-**Corrección:** el script avisa explícitamente y recuerda reaplicar `k8s/`. Conviene subrayar
-que esto no es un inconveniente sino una **propiedad arquitectural**: el estado del clúster es
-declarativo y se reconstruye desde el repositorio con dos comandos.
+**Corrección, verificada:** el paso destructivo **no hace falta**. Volver a ejecutar el
+instalador de k3s con flags distintos **reconfigura el servicio en su sitio** sin tocar
+`/var/lib/rancher/k3s`, porque lo único que reescribe es la unidad de systemd. Eso es lo que
+hace [`scripts/31-join-tailnet-inplace.sh`](scripts/31-join-tailnet-inplace.sh), con
+`INSTALL_K3S_SKIP_DOWNLOAD=true` para no volver a bajar el binario.
+
+El único estado que sí hay que invalidar a mano es el **certificado del apiserver**: añadir un
+`--tls-san` no basta con reiniciar, porque `dynamiclistener` lo tiene cacheado en dos sitios a
+la vez. La secuencia correcta es parar k3s, borrar
+`/var/lib/rancher/k3s/server/tls/dynamic-cert.json`, arrancar, borrar el secreto
+`kube-system/k3s-serving` y reiniciar.
+
+Así el §9.4 pasa de ser una afirmación contradictoria a ser **literalmente cierta**: el nodo
+nuevo se unió a un clúster cuyo Deployment conserva su `creationTimestamp` de 17 horas antes
+([§7.6.1](#761-el-clúster-de-la-fase-1-sigue-siendo-el-mismo)). Se conserva
+[`scripts/20-join-tailnet.sh`](scripts/20-join-tailnet.sh) como implementación del camino
+literal del enunciado, por si la migración en caliente falla.
+
+Dicho lo cual, el enunciado tiene razón en lo de fondo: que **se pueda** reconstruir el clúster
+entero desde `k8s/` con dos comandos es una propiedad arquitectural, no un consuelo. Lo que no
+es cierto es que haya que hacerlo.
 
 ### 8.5. Clonar una VM duplica el `machine-id` *(trampa de implementación)*
 
@@ -919,7 +1111,7 @@ Son dos modos de fallo con consecuencias muy distintas, y conviene no presentar 
 otro. Por eso se ejecutó también la caída real ([§7.2 bis](#72-bis-caída-real-de-la-máquina)),
 apagando la VM en frío con `VBoxManage controlvm machine-b poweroff`.
 
-### 8.8. La anti-afinidad `preferred` no reequilibra tras un rolling update *(observado)*
+### 8.8. Ninguna regla de reparto reequilibra pods ya en marcha *(observado; corrección parcial)*
 
 El reparto inicial fue el esperado: 2 pods por nodo. Pero después de cada `kubectl patch` del
 Deployment —que dispara un rolling update— la distribución quedó sesgada: **1 / 3** en una
@@ -935,11 +1127,10 @@ No es un fallo —y de hecho la caída con reparto 3/1 demostró que el Hot Spar
 el 75 % de la capacidad—, pero sí desmiente la lectura intuitiva de que la anti-afinidad
 "mantiene" las réplicas repartidas.
 
-**Corrección, verificada:** [`k8s/spread-constraint-patch.yaml`](k8s/spread-constraint-patch.yaml)
+**Corrección aplicada:** [`k8s/spread-constraint-patch.yaml`](k8s/spread-constraint-patch.yaml)
 añade un `topologySpreadConstraints` con `maxSkew: 1` y `whenUnsatisfiable: DoNotSchedule`.
 A diferencia de la anti-afinidad, el scheduler lo evalúa contra el **conjunto completo** de
-pods del selector, de modo que la diferencia entre el nodo más y el menos cargado no puede
-pasar de 1. Aplicado sobre el reparto sesgado:
+pods del selector en vez de pod a pod. Sobre dos nodos funcionó:
 
 ```
 === Antes: reparto sesgado tras el rolling update (anti-afinidad 'preferred') ===
@@ -953,17 +1144,60 @@ $ kubectl patch deployment component-deployment --patch-file k8s/spread-constrai
       2 machine-b
 ```
 
-El precio de `DoNotSchedule` es que es un **requisito duro**: si solo quedara un nodo
+Fichero: [`25-topology-spread.txt`](docs/evidence/20261208-011249Z-fase1-lan/25-topology-spread.txt).
+
+#### Pero la corrección tampoco reequilibra: lo que mostró el tercer nodo
+
+Al añadir `cloud-azure` quedó claro que ese 2/2 fue un resultado afortunado, no una garantía.
+Con el `topologySpreadConstraints` **ya presente** en el Deployment, un `kubectl rollout
+restart` sobre tres nodos dejó esto:
+
+```
+A) Tras 'kubectl rollout restart'  (los pods viejos todavia ocupaban nodos):
+      2 cloud-azure
+      2 machine-b
+      0 machine-a          <- skew = 2, VIOLA maxSkew=1
+
+B) Tras borrar los 4 pods a la vez (programacion desde cero):
+      2 machine-a
+      1 machine-b
+      1 cloud-azure
+                            <- skew = 1, se respeta
+```
+
+El resultado B descarta las dos explicaciones triviales: `machine-a` **no tiene taints** y
+**tenía capacidad de sobra** —acabó alojando dos pods minutos después—. Lo que ocurre es que
+`maxSkew` se evalúa **en el instante en que se admite cada pod nuevo, contra el estado de ese
+instante**, y durante un rolling update ese estado incluye los pods viejos que aún no han
+muerto. Al arrancar, `machine-a` tenía 2 pods y `cloud-azure` ninguno; el scheduler colocó los
+nuevos donde había hueco, y cuando los viejos de `machine-a` terminaron, **nada volvió a mirar
+el reparto**.
+
+**La conclusión general, que es el hallazgo útil:** `podAntiAffinity` y
+`topologySpreadConstraints` son **restricciones de admisión, no controladores**. Las dos llevan
+`IgnoredDuringExecution` de hecho, aunque solo una lo lleve en el nombre. Kubernetes **no trae
+ningún reequilibrador continuo**: esa función la cumple el
+[Descheduler](https://github.com/kubernetes-sigs/descheduler), un componente externo de SIG
+Scheduling que desaloja pods para que el scheduler los vuelva a colocar. Es decir, el patrón
+Cluster tal como Kubernetes lo implementa garantiza el **número** de réplicas de forma continua
+(el ReplicaSet sí es un controlador con bucle de reconciliación), pero **no su distribución**.
+
+Esto importa para el Hot Spare: un clúster puede ir degradando su tolerancia a fallos
+actualización tras actualización sin que ninguna alarma salte, porque `replicas: 4` sigue
+cumpliéndose. En el estado A, apagar `machine-b` y `cloud-azure` habría dejado el servicio a
+cero teniendo un nodo sano y vacío.
+
+El precio de `DoNotSchedule` es, además, que es un **requisito duro**: si solo quedara un nodo
 disponible, algunas réplicas se quedarían `Pending` en vez de amontonarse. Es la decisión
 correcta para el objetivo del Hot Spare —que ningún nodo concentre el servicio— pero es una
 decisión, no un ajuste neutro.
 
-Fichero: [`25-topology-spread.txt`](docs/evidence/20261208-011249Z-fase1-lan/25-topology-spread.txt).
+Fichero: [`24-reparto-rolling-vs-limpio.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/24-reparto-rolling-vs-limpio.txt).
 
 ### 8.9. Trampas del entorno encontradas al ejecutar *(fuera del enunciado)*
 
 El enunciado da por hecho dos máquinas Ubuntu ya instaladas y accesibles. Montarlas desde
-Windows 11 + VirtualBox 7.2 reveló cuatro obstáculos que costaron tiempo real y cuya
+Windows 11 + VirtualBox 7.2 reveló seis obstáculos que costaron tiempo real y cuya
 corrección está incorporada a los scripts:
 
 | Síntoma | Causa | Corrección |
@@ -972,10 +1206,135 @@ corrección está incorporada a los scripts:
 | Durante la instalación, el puerto 2222 ya responde con un banner SSH válido | El **instalador en vivo** de Ubuntu ejecuta su propio `sshd`. Confundirlo con el sistema instalado lleva a configurar la máquina equivocada | La señal fiable es el **cambio de clave de host**; el script de bootstrap además aborta si la raíz es `squashfs`/`overlay` |
 | `VBoxManage clonevm ... --mac-address-policy AllGenerateNew` falla con `Unknown option` | VirtualBox 7.2 retiró esa opción de `clonevm` (sigue existiendo en `import`). El valor por defecto ya es regenerar todas las MAC; conservarlas exige `--options=keepallmacs` | se eliminó el flag |
 | `kubectl --kubeconfig "D:\lab 8\.kube\config" get nodes` falla con `error: open C:\Users\<usuario>\.kube\config: The system cannot find the path specified` | El `kubectl.exe` que distribuye **Docker Desktop** abre la ruta por defecto *antes* de procesar `--kubeconfig` o `$env:KUBECONFIG`, y aborta si ese directorio no existe, aunque el kubeconfig indicado sea válido | [`get-kubeconfig.ps1`](scripts/get-kubeconfig.ps1) crea `%USERPROFILE%\.kube\` vacío |
+| `kubectl exec pod -- cat /sys/class/net/eth0/mtu` responde `No such file or directory`, con una ruta absurda: `cat D:/Git/sys/class/net/eth0/mtu` | Git Bash (MSYS) **traduce a ruta Windows cualquier argumento que parezca una ruta Unix** antes de entregarlo a un ejecutable nativo. `kubectl.exe` lo es, así que el argumento llega ya corrompido al contenedor —que es Linux— y el error **aparenta ser del pod** | `MSYS_NO_PATHCONV=1` y `MSYS2_ARG_CONV_EXCL='*'` al principio de [`32-verify-pod-network.sh`](scripts/32-verify-pod-network.sh) |
+| `kubectl exec pod -- sh -c "nc -l -p 9999 > /tmp/recv &"` no retorna nunca (10 min de cuelgue) | `kubectl exec` **no cierra la sesión mientras algún proceso mantenga abiertos sus descriptores**, y un `&` dentro del contenedor los hereda. Poner el proceso en segundo plano *dentro* del pod es justo lo que no funciona | se pone en segundo plano **el propio `kubectl exec`**, desde el lado del host |
 
 Las dos primeras tienen el mismo trasfondo y merecen subrayarse: **un canal que responde no
 es un canal que sirva**. Es la misma distinción que el laboratorio enseña con el
 `readinessProbe` (un pod `Running` no es un pod listo) aplicada al entorno de provisión.
+
+### 8.10. La VM del enunciado no se puede crear en Azure for Students *(trampa del proveedor)*
+
+El §9.1 del enunciado dice simplemente «crear una VM pequeña en la nube». En la práctica, con
+una suscripción Azure for Students real, se encadenaron **tres obstáculos**, ninguno de los
+cuales se anuncia como tal:
+
+| Síntoma | Causa | Corrección |
+|---|---|---|
+| `AuthorizationFailed ... does not have authorization to perform action 'Microsoft.Resources/subscriptions/resourcegroups/write'` | Una cuenta institucional ve **dos** suscripciones: la que administra la universidad y la personal de Azure for Students. `az login` deja por defecto la institucional, donde el estudiante no puede ni crear un grupo de recursos. El mensaje no insinúa en ningún momento que el problema sea estar en la suscripción equivocada | el script selecciona `Azure for Students` por nombre |
+| `Standard_B1s`, `B1ms`, `B2s` → `NotAvailableForSubscription` **en todas las regiones probadas** (12) | Azure ha retirado las SKUs de la serie B original para suscripciones de estudiante y prueba | el script consulta `az vm list-skus` y elige la primera candidata **sin restricciones**, en vez de fijar una |
+| `No se encontro ninguna imagen de Ubuntu 24.04 de Canonical` | Para 24.04 el nombre largo está en el **offer** (`ubuntu-24_04-lts`) y el SKU es simplemente `server`. En 22.04 era al revés (`0001-com-ubuntu-server-jammy`), así que el filtro heredado de ejemplos antiguos no encuentra nada | se usa el alias `Ubuntu2404`, con la URN por offer como respaldo |
+
+Hubo además un cuarto fallo, propio del entorno y no de Azure: `az` escribe avisos por
+**stderr** aunque el comando termine con éxito. Capturarlos con `2>&1` para poder mostrarlos
+los mezcla con la salida estándar, y el `ConvertFrom-Json` siguiente revienta con
+`Primitivo JSON no valido: WARNING` — justo después de que la VM se haya creado
+correctamente. La corrección es mandar stderr a un fichero aparte. **Es el mismo error de
+raíz que ya se había corregido en los scripts de Docker** ([§8.9](#89-trampas-del-entorno-encontradas-al-ejecutar-fuera-del-enunciado)):
+tratar la salida de diagnóstico de una herramienta como si fuera su resultado.
+
+#### El resultado inesperado: un clúster heterogéneo
+
+Lo único disponible para esta suscripción eran SKUs ARM (`B2pts_v2`, Ampere) o AMD
+(`B2ats_v2`). Se eligió **ARM a propósito**, y eso convirtió una limitación en evidencia:
+
+```
+machine-a     x86_64     VirtualBox, Bogotá
+machine-b     x86_64     VirtualBox, Bogotá
+cloud-azure   aarch64    Azure northcentralus
+```
+
+El mismo Deployment, con la misma línea `image:`, corre en las tres. Funciona porque en la
+Fase 1 la imagen se publicó multi-arquitectura
+([§6.1](#61-imagen-del-componente)) — una decisión tomada «por si acaso» que aquí resultó
+ser la que hizo posible la Fase 2 sin reconstruir nada.
+
+Es un refuerzo del punto central del §9 del enunciado. El clúster no solo abstrae la
+**ubicación** de los nodos; abstrae también su **arquitectura de CPU**. Para el scheduler y
+para kube-proxy, `cloud-azure` es un recurso más del pool, y el `nodeSelector` que haría falta
+para distinguirlo sencillamente no existe en ningún manifiesto.
+
+### 8.11. Un nodo `Ready` no significa un clúster sano *(hallazgo propio)*
+
+El enunciado §9.4 propone como verificación `kubectl get nodes`. **No es suficiente**, y este
+fue el hallazgo más costoso de toda la práctica: el clúster mostró tres nodos `Ready` durante
+los dos fallos que siguen, uno de ellos silencioso.
+
+`Ready` lo escribe el **kubelet**, que publica su estado hacia el apiserver por el puerto 6443.
+Prueba una sola dirección de un solo canal. No dice nada de los otros dos caminos que un
+clúster necesita.
+
+#### Fallo 1: el túnel inverso del apiserver (`502 Bad Gateway`)
+
+Con los tres nodos `Ready` y la red de pods funcionando, cualquier `kubectl exec` o
+`kubectl logs` contra un pod de `cloud-azure` fallaba:
+
+```
+error: unable to upgrade connection: error dialing backend: proxy error from
+127.0.0.1:6443 while dialing 100.113.21.69:10250, code 502: 502 Bad Gateway
+```
+
+y en el registro del servidor, la frase que lo explica:
+
+```
+failed to find Session for client cloud-azure
+```
+
+El apiserver **no marca directamente** al kubelet en un agente k3s. Es el agente el que abre
+un túnel websocket *saliente* hacia el supervisor (`remotedialer`), y el apiserver viaja de
+vuelta por dentro de esa sesión. La dirección a la que el agente abre ese túnel no se deduce
+del `--server` de su línea de comandos, sino del **`--advertise-address` que el servidor
+anuncia**. Como `machine-a` anunciaba su IP de LAN `192.168.56.10`, el agente de Azure intentaba
+abrir el túnel contra una dirección privada inalcanzable desde Illinois. Nunca registró
+sesión, y el nodo seguía `Ready` porque la dirección kubelet → apiserver, que es la que
+publica el estado, sí funcionaba por el tailnet.
+
+**Corrección:** separar los dos valores, que el enunciado trata como uno.
+`--node-ip` se queda en la LAN (para que el `kubeconfig` de Windows siga funcionando) y
+`--advertise-address` pasa a la IP del tailnet (para que el túnel sea alcanzable desde
+cualquier nodo). Ambas direcciones se añaden como `--tls-san`.
+
+El síntoma es engañoso justamente porque es **parcial**: `kubectl get/apply/describe` funcionan,
+los pods arrancan, el `readinessProbe` pasa y el balanceo reparte. Solo se rompe lo que
+atraviesa el túnel inverso: `exec`, `logs`, `port-forward`, `attach` y las métricas.
+
+#### Fallo 2: la MTU, silenciosa y parcial
+
+El segundo es peor, porque no produce ningún error. `tailscale0` tiene MTU 1280 y flannel resta
+50 por la encapsulación VXLAN, de modo que los pods deben quedar en **1230**. Si flannel no
+detecta la interfaz correcta y conserva 1450, **los paquetes pequeños pasan y los grandes se
+descartan**. El resultado es desconcertante: `curl` a una respuesta JSON corta funciona
+perfectamente, el health check pasa, el nodo está `Ready`, y cualquier transferencia grande se
+queda colgada sin mensaje.
+
+Ningún `ping` detecta esto: 64 bytes pasan siempre.
+
+#### La corrección de método
+
+De ahí que la verificación de la Fase 2 no sea un comando sino un script,
+[`scripts/32-verify-pod-network.sh`](scripts/32-verify-pod-network.sh), que comprueba las tres
+cosas que `Ready` no cubre:
+
+| Comprueba | Con qué | Qué fallo destapa |
+|---|---|---|
+| Túnel inverso apiserver → kubelet | cualquier `kubectl exec` | el `502` del fallo 1 |
+| Plano de datos VXLAN | `ping` entre todos los pares de pods | `--flannel-iface` mal puesto |
+| **MTU coherente** | transferencia TCP de **1 MB** entre nodos | el fallo silencioso 2 |
+
+Comparar los dos ficheros es la evidencia: la ejecución fallida
+([`19-red-de-pods-FALLO.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/19-red-de-pods-FALLO.txt))
+frente a la correcta
+([`20-red-de-pods.txt`](docs/evidence/20261208-182114Z-fase2-hibrido/20-red-de-pods.txt)).
+En la primera coexistían tres averías distintas —el `502`, la MTU ilegíble por la conversión de
+rutas de MSYS y el cuelgue del `nc` en segundo plano
+([§8.9](#89-trampas-del-entorno-encontradas-al-ejecutar-fuera-del-enunciado))— y, aun así,
+`kubectl get nodes` decía que todo estaba bien.
+
+**El principio es el mismo que el laboratorio enseña con el `readinessProbe`**, aplicado un
+nivel más arriba: *un proceso que responde no es un proceso que sirva*. Para un pod lo resuelve
+la sonda de disponibilidad; para un nodo, `Ready` es precisamente la sonda ingenua contra la
+que el laboratorio advierte— y es la que el enunciado propone como criterio de éxito.
+
 
 ---
 
@@ -999,7 +1358,10 @@ lab 8/
 │   ├── 11-install-agent.sh            §5.3 — worker
 │   ├── 12-prepare-clone.sh            corrige el clon (hostname, machine-id)
 │   ├── 13-configure-network.sh        IP estatica de la LAN host-only
-│   ├── 20-join-tailnet.sh             §9 — el MISMO script en los 3 nodos
+│   ├── 20-join-tailnet.sh             §9 — camino literal del enunciado (plan B)
+│   ├── 30-create-azure-vm.ps1         §9.1 — VM en Azure, descubriendo SKU e imagen
+│   ├── 31-join-tailnet-inplace.sh     §9.2 — migracion EN CALIENTE, sin desinstalar
+│   ├── 32-verify-pod-network.sh       verifica la red de pods de verdad (MTU incluida)
 │   ├── build-and-push.ps1             opcion A: imagen multi-arch a Docker Hub
 │   ├── export-image.ps1               opcion B: exporta a .tar, sin registro
 │   ├── import-image.sh                opcion B: importa en containerd de k3s

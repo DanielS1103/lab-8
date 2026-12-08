@@ -1,0 +1,220 @@
+=== Load test: 200 peticiones a http://192.168.56.10:30080 ===
+
+  1  component-deployment-6d8c7d657b-kjgv5      machine-b
+  2  component-deployment-6d8c7d657b-9ffl8      machine-a
+  3  component-deployment-6d8c7d657b-xq656      cloud-azure
+  4  component-deployment-6d8c7d657b-xq656      cloud-azure
+  5  component-deployment-6d8c7d657b-gvbkh      machine-a
+  6  component-deployment-6d8c7d657b-kjgv5      machine-b
+  7  component-deployment-6d8c7d657b-gvbkh      machine-a
+  8  component-deployment-6d8c7d657b-gvbkh      machine-a
+  9  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 10  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 11  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 12  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 13  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 14  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 15  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 16  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 17  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 18  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 19  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 20  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 21  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 22  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 23  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 24  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 25  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 26  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 27  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 28  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 29  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 30  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 31  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 32  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 33  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 34  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 35  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 36  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 37  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 38  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 39  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 40  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 41  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 42  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 43  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 44  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 45  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 46  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 47  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 48  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 49  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 50  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 51  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 52  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 53  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 54  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 55  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 56  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 57  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 58  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 59  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 60  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 61  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 62  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 63  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 64  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 65  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 66  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 67  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 68  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 69  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 70  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 71  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 72  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 73  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 74  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 75  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 76  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 77  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 78  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 79  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 80  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 81  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 82  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 83  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 84  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 85  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 86  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 87  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 88  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 89  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 90  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 91  component-deployment-6d8c7d657b-kjgv5      machine-b
+ 92  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 93  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 94  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 95  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 96  component-deployment-6d8c7d657b-gvbkh      machine-a
+ 97  component-deployment-6d8c7d657b-9ffl8      machine-a
+ 98  component-deployment-6d8c7d657b-xq656      cloud-azure
+ 99  component-deployment-6d8c7d657b-xq656      cloud-azure
+100  component-deployment-6d8c7d657b-gvbkh      machine-a
+101  component-deployment-6d8c7d657b-9ffl8      machine-a
+102  component-deployment-6d8c7d657b-kjgv5      machine-b
+103  component-deployment-6d8c7d657b-gvbkh      machine-a
+104  component-deployment-6d8c7d657b-kjgv5      machine-b
+105  component-deployment-6d8c7d657b-xq656      cloud-azure
+106  component-deployment-6d8c7d657b-gvbkh      machine-a
+107  component-deployment-6d8c7d657b-kjgv5      machine-b
+108  component-deployment-6d8c7d657b-gvbkh      machine-a
+109  component-deployment-6d8c7d657b-9ffl8      machine-a
+110  component-deployment-6d8c7d657b-gvbkh      machine-a
+111  component-deployment-6d8c7d657b-gvbkh      machine-a
+112  component-deployment-6d8c7d657b-xq656      cloud-azure
+113  component-deployment-6d8c7d657b-kjgv5      machine-b
+114  component-deployment-6d8c7d657b-kjgv5      machine-b
+115  component-deployment-6d8c7d657b-xq656      cloud-azure
+116  component-deployment-6d8c7d657b-gvbkh      machine-a
+117  component-deployment-6d8c7d657b-gvbkh      machine-a
+118  component-deployment-6d8c7d657b-kjgv5      machine-b
+119  component-deployment-6d8c7d657b-xq656      cloud-azure
+120  component-deployment-6d8c7d657b-gvbkh      machine-a
+121  component-deployment-6d8c7d657b-9ffl8      machine-a
+122  component-deployment-6d8c7d657b-9ffl8      machine-a
+123  component-deployment-6d8c7d657b-xq656      cloud-azure
+124  component-deployment-6d8c7d657b-gvbkh      machine-a
+125  component-deployment-6d8c7d657b-xq656      cloud-azure
+126  component-deployment-6d8c7d657b-xq656      cloud-azure
+127  component-deployment-6d8c7d657b-9ffl8      machine-a
+128  component-deployment-6d8c7d657b-9ffl8      machine-a
+129  component-deployment-6d8c7d657b-9ffl8      machine-a
+130  component-deployment-6d8c7d657b-kjgv5      machine-b
+131  component-deployment-6d8c7d657b-gvbkh      machine-a
+132  component-deployment-6d8c7d657b-kjgv5      machine-b
+133  component-deployment-6d8c7d657b-gvbkh      machine-a
+134  component-deployment-6d8c7d657b-kjgv5      machine-b
+135  component-deployment-6d8c7d657b-9ffl8      machine-a
+136  component-deployment-6d8c7d657b-9ffl8      machine-a
+137  component-deployment-6d8c7d657b-gvbkh      machine-a
+138  component-deployment-6d8c7d657b-xq656      cloud-azure
+139  component-deployment-6d8c7d657b-kjgv5      machine-b
+140  component-deployment-6d8c7d657b-kjgv5      machine-b
+141  component-deployment-6d8c7d657b-xq656      cloud-azure
+142  component-deployment-6d8c7d657b-gvbkh      machine-a
+143  component-deployment-6d8c7d657b-gvbkh      machine-a
+144  component-deployment-6d8c7d657b-9ffl8      machine-a
+145  component-deployment-6d8c7d657b-kjgv5      machine-b
+146  component-deployment-6d8c7d657b-gvbkh      machine-a
+147  component-deployment-6d8c7d657b-kjgv5      machine-b
+148  component-deployment-6d8c7d657b-gvbkh      machine-a
+149  component-deployment-6d8c7d657b-gvbkh      machine-a
+150  component-deployment-6d8c7d657b-gvbkh      machine-a
+151  component-deployment-6d8c7d657b-gvbkh      machine-a
+152  component-deployment-6d8c7d657b-gvbkh      machine-a
+153  component-deployment-6d8c7d657b-gvbkh      machine-a
+154  component-deployment-6d8c7d657b-9ffl8      machine-a
+155  component-deployment-6d8c7d657b-xq656      cloud-azure
+156  component-deployment-6d8c7d657b-kjgv5      machine-b
+157  component-deployment-6d8c7d657b-xq656      cloud-azure
+158  component-deployment-6d8c7d657b-gvbkh      machine-a
+159  component-deployment-6d8c7d657b-xq656      cloud-azure
+160  component-deployment-6d8c7d657b-kjgv5      machine-b
+161  component-deployment-6d8c7d657b-9ffl8      machine-a
+162  component-deployment-6d8c7d657b-gvbkh      machine-a
+163  component-deployment-6d8c7d657b-gvbkh      machine-a
+164  component-deployment-6d8c7d657b-9ffl8      machine-a
+165  component-deployment-6d8c7d657b-9ffl8      machine-a
+166  component-deployment-6d8c7d657b-kjgv5      machine-b
+167  component-deployment-6d8c7d657b-9ffl8      machine-a
+168  component-deployment-6d8c7d657b-gvbkh      machine-a
+169  component-deployment-6d8c7d657b-xq656      cloud-azure
+170  component-deployment-6d8c7d657b-9ffl8      machine-a
+171  component-deployment-6d8c7d657b-kjgv5      machine-b
+172  component-deployment-6d8c7d657b-9ffl8      machine-a
+173  component-deployment-6d8c7d657b-gvbkh      machine-a
+174  component-deployment-6d8c7d657b-9ffl8      machine-a
+175  component-deployment-6d8c7d657b-gvbkh      machine-a
+176  component-deployment-6d8c7d657b-kjgv5      machine-b
+177  component-deployment-6d8c7d657b-gvbkh      machine-a
+178  component-deployment-6d8c7d657b-kjgv5      machine-b
+179  component-deployment-6d8c7d657b-gvbkh      machine-a
+180  component-deployment-6d8c7d657b-kjgv5      machine-b
+181  component-deployment-6d8c7d657b-9ffl8      machine-a
+182  component-deployment-6d8c7d657b-kjgv5      machine-b
+183  component-deployment-6d8c7d657b-kjgv5      machine-b
+184  component-deployment-6d8c7d657b-kjgv5      machine-b
+185  component-deployment-6d8c7d657b-xq656      cloud-azure
+186  component-deployment-6d8c7d657b-9ffl8      machine-a
+187  component-deployment-6d8c7d657b-xq656      cloud-azure
+188  component-deployment-6d8c7d657b-kjgv5      machine-b
+189  component-deployment-6d8c7d657b-kjgv5      machine-b
+190  component-deployment-6d8c7d657b-xq656      cloud-azure
+191  component-deployment-6d8c7d657b-kjgv5      machine-b
+192  component-deployment-6d8c7d657b-gvbkh      machine-a
+193  component-deployment-6d8c7d657b-kjgv5      machine-b
+194  component-deployment-6d8c7d657b-9ffl8      machine-a
+195  component-deployment-6d8c7d657b-gvbkh      machine-a
+196  component-deployment-6d8c7d657b-9ffl8      machine-a
+197  component-deployment-6d8c7d657b-gvbkh      machine-a
+198  component-deployment-6d8c7d657b-kjgv5      machine-b
+199  component-deployment-6d8c7d657b-gvbkh      machine-a
+200  component-deployment-6d8c7d657b-kjgv5      machine-b
+
+=== Reparto por POD (evidencia de Replication + Load Balancing) ===
+    57  component-deployment-6d8c7d657b-gvbkh
+    53  component-deployment-6d8c7d657b-kjgv5
+    50  component-deployment-6d8c7d657b-9ffl8
+    40  component-deployment-6d8c7d657b-xq656
+
+=== Reparto por NODO (evidencia de Hot Spare entre nodos) ===
+   107  machine-a
+    53  machine-b
+    40  cloud-azure
+
+=== Resumen ===
+  peticiones OK   : 200/200
+  fallidas        : 0
+  pods distintos  : 4
+  nodos distintos : 3
+  esperado por pod: ~50 (reparto aleatorio, no exacto)

@@ -1,0 +1,7 @@
+$ curl http://192.168.56.10:30080   (unas cuantas, para ver el nodo que responde)
+{"message":"Hello from the cluster!","host":"component-deployment-6d8c7d657b-kjgv5","node":"machine-b"}
+{"message":"Hello from the cluster!","host":"component-deployment-6d8c7d657b-kjgv5","node":"machine-b"}
+{"message":"Hello from the cluster!","host":"component-deployment-6d8c7d657b-xq656","node":"cloud-azure"}
+{"message":"Hello from the cluster!","host":"component-deployment-6d8c7d657b-9ffl8","node":"machine-a"}
+{"message":"Hello from the cluster!","host":"component-deployment-6d8c7d657b-kjgv5","node":"machine-b"}
+{"message":"Hello from the cluster!","host":"component-deployment-6d8c7d657b-9ffl8","node":"machine-a"}

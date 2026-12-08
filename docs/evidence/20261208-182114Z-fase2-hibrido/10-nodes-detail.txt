@@ -1,0 +1,6 @@
+$ kubectl get nodes -o custom-columns=NAME:.metadata.name,STATUS:.status.conditions[-1].type,INTERNAL-IP:.status.addresses[0].address,TAINTS:.spec.taints
+
+NAME          STATUS   INTERNAL-IP     TAINTS
+cloud-azure   Ready    100.113.21.69   <none>
+machine-a     Ready    192.168.56.10   <none>
+machine-b     Ready    192.168.56.11   <none>

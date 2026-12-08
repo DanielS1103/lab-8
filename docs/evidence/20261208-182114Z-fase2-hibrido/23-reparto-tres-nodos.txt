@@ -1,0 +1,17 @@
+=== Antes: la anti-afinidad 'preferred' dejo machine-a sin replicas ===
+      2 cloud-azure
+      2 machine-b
+
+$ kubectl patch deployment component-deployment --patch-file k8s/spread-constraint-patch.yaml
+deployment.apps/component-deployment patched (no change)
+deployment "component-deployment" successfully rolled out
+
+=== Despues: topologySpreadConstraints maxSkew=1 sobre TRES nodos ===
+NAME                                    READY   STATUS    RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+component-deployment-6d8c7d657b-d92p9   1/1     Running   0          21s   10.42.1.28   machine-b     <none>           <none>
+component-deployment-6d8c7d657b-mdsrl   1/1     Running   0          36s   10.42.2.7    cloud-azure   <none>           <none>
+component-deployment-6d8c7d657b-tt9xd   1/1     Running   0          36s   10.42.2.8    cloud-azure   <none>           <none>
+component-deployment-6d8c7d657b-wnsw4   1/1     Running   0          22s   10.42.1.27   machine-b     <none>           <none>
+
+      2 cloud-azure
+      2 machine-b

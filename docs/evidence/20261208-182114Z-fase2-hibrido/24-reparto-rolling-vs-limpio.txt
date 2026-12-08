@@ -1,0 +1,24 @@
+=== Reparto: rolling update frente a programacion limpia ===
+El Deployment YA llevaba topologySpreadConstraints maxSkew=1 / DoNotSchedule
+[{"labelSelector":{"matchLabels":{"app":"reliability-component"}},"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"DoNotSchedule"}]
+
+machine-a NO tiene taints (es un nodo programable):
+   <- vacio
+
+A) Tras 'kubectl rollout restart'  (los pods viejos todavia ocupaban nodos):
+      2 cloud-azure
+      2 machine-b
+      0 machine-a          <- skew = 2, VIOLA maxSkew=1
+
+B) Tras borrar los 4 pods a la vez (programacion desde cero):
+      1 cloud-azure
+      2 machine-a
+      1 machine-b
+                            <- skew = 1, se respeta
+
+$ kubectl get pods -o wide
+NAME                                    READY   STATUS    RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+component-deployment-6d8c7d657b-9ffl8   1/1     Running   0          26s   10.42.0.39   machine-a     <none>           <none>
+component-deployment-6d8c7d657b-gvbkh   1/1     Running   0          26s   10.42.0.38   machine-a     <none>           <none>
+component-deployment-6d8c7d657b-kjgv5   1/1     Running   0          26s   10.42.1.29   machine-b     <none>           <none>
+component-deployment-6d8c7d657b-xq656   1/1     Running   0          26s   10.42.2.9    cloud-azure   <none>           <none>

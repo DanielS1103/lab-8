@@ -1,0 +1,42 @@
+=== Verificacion de la red de pods ===
+Nodos: cloud-azure machine-a machine-b 
+
+[1/4] Creando un pod de prueba en cada nodo
+      net-probe-cloud-azure
+      net-probe-machine-a
+      net-probe-machine-b
+      esperando a que esten listos...
+      todos listos
+
+[2/4] MTU efectiva dentro de cada pod
+      (esperado ~1230 con flannel VXLAN sobre tailscale0: 1280 - 50)
+      cloud-azure    eth0 MTU = 1230
+      machine-a      eth0 MTU = 1230
+      machine-b      eth0 MTU = 1230
+      OK: la MTU es la misma en todos los nodos
+
+[3/4] Conectividad pod a pod (ping entre todos los pares)
+      cloud-azure    pod IP = 10.42.2.6
+      machine-a      pod IP = 10.42.0.37
+      machine-b      pod IP = 10.42.1.26
+      cloud-azure    -> machine-a      OK
+      cloud-azure    -> machine-b      OK
+      machine-a      -> cloud-azure    OK
+      machine-a      -> machine-b      OK
+      machine-b      -> cloud-azure    OK
+      machine-b      -> machine-a      OK
+
+[4/4] Transferencia TCP de 1024 KB entre nodos distintos
+      (esta es la prueba que destapa un fallo de MTU; el ping no lo hace)
+      machine-a      -> cloud-azure    1048576 bytes  OK
+      machine-b      -> cloud-azure    1048576 bytes  OK
+      cloud-azure    -> machine-a      1048576 bytes  OK
+      machine-b      -> machine-a      1048576 bytes  OK
+      cloud-azure    -> machine-b      1048576 bytes  OK
+      machine-a      -> machine-b      1048576 bytes  OK
+
+=== Veredicto ===
+  RED DE PODS CORRECTA entre todos los nodos, incluidos los paquetes grandes.
+  El plano de datos del cluster atraviesa la VPN de extremo a extremo.
+
+limpiando pods de prueba...

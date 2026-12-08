@@ -1,0 +1,19 @@
+=== Latencia: lo que el cluster NO abstrae ===
+(medido desde machine-a, Bogota)
+
+$ ping -c 5 192.168.56.11      # machine-b por la LAN host-only
+5 packets transmitted, 5 received, 0% packet loss, time 4011ms
+rtt min/avg/max/mdev = 0.595/1.056/1.737/0.379 ms
+
+$ ping -c 5 100.103.95.51      # machine-b por el tailnet (misma maquina, otra ruta)
+5 packets transmitted, 5 received, 0% packet loss, time 4253ms
+rtt min/avg/max/mdev = 1.654/19.300/81.621/31.213 ms
+
+$ ping -c 5 100.113.21.69      # cloud-azure por el tailnet (northcentralus)
+5 packets transmitted, 5 received, 0% packet loss, time 4033ms
+rtt min/avg/max/mdev = 101.405/121.789/142.263/13.036 ms
+
+$ tailscale status
+100.120.100.88  machine-a    <cuenta-tailscale>  linux  -                                                          
+100.113.21.69   cloud-azure  <cuenta-tailscale>  linux  active; direct 65.52.233.11:41641, tx 4726200 rx 2767744   
+100.103.95.51   machine-b    <cuenta-tailscale>  linux  active; direct 192.168.56.11:41641, tx 3914108 rx 2868852  

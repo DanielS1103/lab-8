@@ -1,0 +1,46 @@
+=== Verificacion de la red de pods ===
+Nodos: cloud-azure machine-a machine-b 
+
+[1/4] Creando un pod de prueba en cada nodo
+      net-probe-cloud-azure
+      net-probe-machine-a
+      net-probe-machine-b
+      esperando a que esten listos...
+      todos listos
+
+[2/4] MTU efectiva dentro de cada pod
+      (esperado ~1230 con flannel VXLAN sobre tailscale0: 1280 - 50)
+      cloud-azure    eth0 MTU = ?
+      machine-a      eth0 MTU = ?
+      machine-b      eth0 MTU = ?
+      AVISO: las MTU NO coinciden entre nodos. Es la causa tipica de
+             'funciona con respuestas pequenas y se cuelga con grandes'.
+
+[3/4] Conectividad pod a pod (ping entre todos los pares)
+      cloud-azure    pod IP = 10.42.2.4
+      machine-a      pod IP = 10.42.0.35
+      machine-b      pod IP = 10.42.1.25
+      cloud-azure    -> machine-a      FALLO
+      cloud-azure    -> machine-b      FALLO
+      machine-a      -> cloud-azure    OK
+      machine-a      -> machine-b      OK
+      machine-b      -> cloud-azure    OK
+      machine-b      -> machine-a      OK
+
+[4/4] Transferencia TCP de 1024 KB entre nodos distintos
+      (esta es la prueba que destapa un fallo de MTU; el ping no lo hace)
+error: unable to upgrade connection: error dialing backend: proxy error from 127.0.0.1:6443 while dialing 100.113.21.69:10250, code 502: 502 Bad Gateway
+      machine-a      -> cloud-azure     de 1048576 bytes  FALLO
+error: unable to upgrade connection: error dialing backend: proxy error from 127.0.0.1:6443 while dialing 100.113.21.69:10250, code 502: 502 Bad Gateway
+      machine-b      -> cloud-azure     de 1048576 bytes  FALLO
+      cloud-azure    -> machine-a      0 de 1048576 bytes  FALLO
+      machine-b      -> machine-a      0 de 1048576 bytes  FALLO
+      cloud-azure    -> machine-b      0 de 1048576 bytes  FALLO
+      machine-a      -> machine-b      0 de 1048576 bytes  FALLO
+
+=== Veredicto ===
+  FALLO: hay pares de pods que no se alcanzan (revisa --flannel-iface).
+  FALLO: el ping pasa pero las transferencias grandes no. Es un problema de MTU.
+  FALLO: MTU incoherente o no legible.
+
+limpiando pods de prueba...

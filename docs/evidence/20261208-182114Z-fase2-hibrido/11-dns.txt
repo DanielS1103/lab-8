@@ -1,0 +1,26 @@
+$ kubectl run dns-probe --image=busybox:1.36 --restart=Never --rm -it -- nslookup component-service
+
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+pod "dns-probe" deleted from default namespace
+pod default/dns-probe terminated (Error)
+
+--- FQDN completo ---
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Name:	component-service.default.svc.cluster.local
+Address: 10.43.202.159
+
+
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+warning: couldn't attach to pod/dns-probe, falling back to streaming logs: Internal error occurred: Internal error occurred: error attaching to container: failed to load task: no running task found: not found
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Name:	component-service.default.svc.cluster.local
+Address: 10.43.202.159
+
+
+pod "dns-probe" deleted from default namespace

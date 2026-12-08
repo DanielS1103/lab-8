@@ -1,0 +1,6 @@
+$ kubectl get nodes -o wide
+
+NAME          STATUS   ROLES           AGE   VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+cloud-azure   Ready    <none>          29m   v1.37.3+k3s1   100.113.21.69   <none>        Ubuntu 24.04.5 LTS   7.0.0-1020-azure (arm64)    containerd://2.3.7-k3s1
+machine-a     Ready    control-plane   17h   v1.37.3+k3s1   192.168.56.10   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1
+machine-b     Ready    <none>          17h   v1.37.3+k3s1   192.168.56.11   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1

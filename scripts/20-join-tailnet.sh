@@ -92,11 +92,18 @@ echo "[3/4] Instalando k3s sobre el tailnet"
 # supervisor habla por 6443, que si va por el tailnet- pero la red pod-a-pod
 # entre la nube y las VMs locales estara rota, y el balanceo fallara de forma
 # intermitente y dificil de diagnosticar.
+# LAN_IP: ademas del SAN de Tailscale se conserva el de la LAN. El enunciado
+# solo pone el de Tailscale, y entonces el kubectl de Windows -que entra por
+# 192.168.56.10- deja de confiar en el certificado. Cuesta un flag y evita
+# quedarse sin forma comoda de operar el cluster.
+LAN_IP="${LAN_IP:-$(ip -4 -o addr show 2>/dev/null | awk '$4 ~ /^192[.]168[.]56[.]/ {split($4,a,"/"); print a[1]; exit}')}"
+
 if [[ "${ROLE}" == "server" ]]; then
   curl -sfL https://get.k3s.io | sh -s - server \
     --node-ip "${TS_IP}" \
     --advertise-address "${TS_IP}" \
     --tls-san "${TS_IP}" \
+    ${LAN_IP:+--tls-san "${LAN_IP}"} \
     --flannel-iface tailscale0 \
     --node-name "${NODE_NAME}" \
     --write-kubeconfig-mode 644
