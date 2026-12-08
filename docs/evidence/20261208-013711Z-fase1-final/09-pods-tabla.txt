@@ -1,0 +1,7 @@
+$ kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName,POD_IP:.status.podIP,READY:.status.containerStatuses[0].ready
+
+NAME                                   STATUS    NODE        POD_IP       READY
+component-deployment-b764f6758-bpnm9   Running   machine-b   10.42.1.17   true
+component-deployment-b764f6758-d4nnd   Running   machine-a   10.42.0.26   true
+component-deployment-b764f6758-lnh4m   Running   machine-a   10.42.0.25   true
+component-deployment-b764f6758-rrxrq   Running   machine-b   10.42.1.18   true

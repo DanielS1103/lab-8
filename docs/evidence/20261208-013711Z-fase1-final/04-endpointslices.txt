@@ -1,0 +1,4 @@
+$ kubectl get endpointslices -l kubernetes.io/service-name=component-service -o wide
+
+NAME                      ADDRESSTYPE   PORTS   ENDPOINTS                                      AGE
+component-service-x5q2r   IPv4          8000    10.42.0.25,10.42.0.26,10.42.1.17 + 1 more...   27m

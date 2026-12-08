@@ -16,13 +16,15 @@
     rechaza el certificado. 10-install-server.sh y 20-join-tailnet.sh ya lo hacen.
 
 .EXAMPLE
-    .\get-kubeconfig.ps1 -SshUser daniel
-    .\get-kubeconfig.ps1 -SshUser daniel -ServerIp 100.101.102.103   # fase 2
+    .\get-kubeconfig.ps1 -SshUser lab8 -IdentityFile "$HOME\.ssh\lab8_ed25519"
+    .\get-kubeconfig.ps1 -SshUser lab8 -ServerIp 100.101.102.103     # fase 2
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$SshUser,
     [string]$ServerIp = "192.168.56.10",
+    [int]$SshPort = 22,
+    [string]$IdentityFile,
     [string]$OutFile
 )
 
@@ -39,7 +41,13 @@ Write-Host "`n=== Trayendo kubeconfig de ${SshUser}@${ServerIp} ===" -Foreground
 
 # 'sudo cat' porque el fichero pertenece a root aun con --write-kubeconfig-mode 644
 # en algunas rutas de instalacion.
-$raw = & ssh "${SshUser}@${ServerIp}" "sudo cat /etc/rancher/k3s/k3s.yaml"
+$sshArgs = @("-o", "StrictHostKeyChecking=accept-new", "-p", "$SshPort")
+if ($IdentityFile) { $sshArgs += @("-i", $IdentityFile, "-o", "IdentitiesOnly=yes") }
+$sshArgs += @("${SshUser}@${ServerIp}", "sudo cat /etc/rancher/k3s/k3s.yaml")
+
+$old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+try { $raw = & ssh @sshArgs; $code = $LASTEXITCODE } finally { $ErrorActionPreference = $old }
+$LASTEXITCODE = $code
 if ($LASTEXITCODE -ne 0 -or -not $raw) { throw "No se pudo leer el kubeconfig por SSH" }
 
 $text = ($raw -join "`n")
@@ -51,6 +59,13 @@ $text = $text -replace '127\.0\.0\.1', $ServerIp
 $text = $text -replace '(?m)^(\s*-?\s*(?:name|cluster|user|current-context):\s*)default\s*$', '${1}lab8'
 
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $OutFile) | Out-Null
+
+# El kubectl.exe que distribuye Docker Desktop abre %USERPROFILE%\.kube\config
+# ANTES de procesar --kubeconfig / $env:KUBECONFIG, y aborta si ese directorio
+# no existe ("error: open ...\.kube\config: The system cannot find the path
+# specified"), aunque el kubeconfig que le pasas sea perfectamente valido.
+# Crear el directorio vacio basta; no se escribe nada dentro.
+New-Item -ItemType Directory -Force -Path (Join-Path $HOME ".kube") | Out-Null
 Set-Content -Path $OutFile -Value $text -Encoding utf8 -NoNewline
 
 Write-Host "Guardado en: $OutFile" -ForegroundColor Green

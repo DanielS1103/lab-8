@@ -1,0 +1,59 @@
+=== Load test: 40 peticiones a http://192.168.56.10:30080 ===
+
+  1  component-deployment-6f8df78b6f-l6x65      machine-b
+  2  component-deployment-6f8df78b6f-l6x65      machine-b
+  3  component-deployment-6f8df78b6f-n74hl      machine-b
+  4  component-deployment-6f8df78b6f-srrwd      machine-a
+  5  component-deployment-6f8df78b6f-n74hl      machine-b
+  6  component-deployment-6f8df78b6f-b5q9m      machine-a
+  7  component-deployment-6f8df78b6f-l6x65      machine-b
+  8  component-deployment-6f8df78b6f-l6x65      machine-b
+  9  component-deployment-6f8df78b6f-srrwd      machine-a
+ 10  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 11  component-deployment-6f8df78b6f-l6x65      machine-b
+ 12  component-deployment-6f8df78b6f-n74hl      machine-b
+ 13  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 14  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 15  component-deployment-6f8df78b6f-n74hl      machine-b
+ 16  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 17  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 18  component-deployment-6f8df78b6f-srrwd      machine-a
+ 19  component-deployment-6f8df78b6f-n74hl      machine-b
+ 20  component-deployment-6f8df78b6f-l6x65      machine-b
+ 21  component-deployment-6f8df78b6f-n74hl      machine-b
+ 22  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 23  component-deployment-6f8df78b6f-l6x65      machine-b
+ 24  component-deployment-6f8df78b6f-srrwd      machine-a
+ 25  component-deployment-6f8df78b6f-l6x65      machine-b
+ 26  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 27  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 28  component-deployment-6f8df78b6f-n74hl      machine-b
+ 29  component-deployment-6f8df78b6f-n74hl      machine-b
+ 30  component-deployment-6f8df78b6f-srrwd      machine-a
+ 31  component-deployment-6f8df78b6f-n74hl      machine-b
+ 32  component-deployment-6f8df78b6f-srrwd      machine-a
+ 33  component-deployment-6f8df78b6f-n74hl      machine-b
+ 34  component-deployment-6f8df78b6f-srrwd      machine-a
+ 35  component-deployment-6f8df78b6f-l6x65      machine-b
+ 36  component-deployment-6f8df78b6f-srrwd      machine-a
+ 37  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 38  component-deployment-6f8df78b6f-srrwd      machine-a
+ 39  component-deployment-6f8df78b6f-b5q9m      machine-a
+ 40  component-deployment-6f8df78b6f-b5q9m      machine-a
+
+=== Reparto por POD (evidencia de Replication + Load Balancing) ===
+    12  component-deployment-6f8df78b6f-b5q9m
+    10  component-deployment-6f8df78b6f-n74hl
+     9  component-deployment-6f8df78b6f-srrwd
+     9  component-deployment-6f8df78b6f-l6x65
+
+=== Reparto por NODO (evidencia de Hot Spare entre nodos) ===
+    21  machine-a
+    19  machine-b
+
+=== Resumen ===
+  peticiones OK   : 40/40
+  fallidas        : 0
+  pods distintos  : 4
+  nodos distintos : 2
+  esperado por pod: ~10 (reparto aleatorio, no exacto)

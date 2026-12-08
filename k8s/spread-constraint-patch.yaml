@@ -1,0 +1,42 @@
+# Laboratory 8 — Reparto estricto entre nodos (complemento de §8.8)
+#
+# POR QUE HACE FALTA
+# El manifiesto del enunciado usa podAntiAffinity
+# 'preferredDuringSchedulingIgnoredDuringExecution'. Esa regla se evalua al
+# PROGRAMAR cada pod, de uno en uno, y -como dice su propio nombre- se IGNORA
+# mientras el pod corre. Durante un rolling update los pods viejos todavia
+# ocupan un nodo, asi que el scheduler empuja TODOS los nuevos al otro; cuando
+# los viejos mueren, nada vuelve a mirar el reparto.
+#
+# Observado tres veces en este laboratorio: el reparto inicial 2/2 derivo a
+# 1/3 y a 3/1 despues de sendos rolling updates. Ver docs/evidence/.
+#
+# topologySpreadConstraints con maxSkew: 1 si es una restriccion que el
+# scheduler evalua contra el conjunto completo de pods del selector, de modo
+# que la diferencia entre el nodo mas cargado y el menos cargado no puede
+# pasar de 1.
+#
+# whenUnsatisfiable:
+#   ScheduleAnyway  -> preferencia (equivalente en dureza a la anti-afinidad)
+#   DoNotSchedule   -> requisito duro: el pod queda Pending antes que romper
+#                      el reparto. Se usa ESTE, porque el objetivo del patron
+#                      Hot Spare es precisamente que ningun nodo concentre el
+#                      servicio. El riesgo asumido es que con un solo nodo
+#                      disponible algunas replicas queden Pending.
+#
+# USO:
+#   kubectl patch deployment component-deployment --patch-file k8s/spread-constraint-patch.yaml
+#
+# REVERTIR:
+#   kubectl patch deployment component-deployment --type=json \
+#     -p '[{"op":"remove","path":"/spec/template/spec/topologySpreadConstraints"}]'
+spec:
+  template:
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: reliability-component

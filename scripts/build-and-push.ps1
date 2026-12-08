@@ -21,7 +21,7 @@
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)][string]$DockerUser,
+    [string]$DockerUser,
     [string]$Tag       = "v1",
     [string]$Platforms = "linux/amd64,linux/arm64",
     [switch]$SkipManifestUpdate
@@ -33,11 +33,9 @@ $ErrorActionPreference = "Stop"
 
 $RepoRoot    = Split-Path -Parent $PSScriptRoot
 $ContextDir  = Join-Path $RepoRoot "reliability-component"
-$ImageBase   = "$DockerUser/reliability-component"
 
 Write-Host "`n=== Laboratory 8 — build & push ===" -ForegroundColor Cyan
 Write-Host "  contexto : $ContextDir"
-Write-Host "  imagen   : ${ImageBase}:$Tag  (+ :latest)"
 Write-Host "  plataf.  : $Platforms"
 
 # --------------------------------------------------------- daemon de Docker --
@@ -46,21 +44,31 @@ Assert-DockerRunning
 
 # ------------------------------------------------------------------- login ---
 Write-Host "`n[2/4] Sesion en Docker Hub" -ForegroundColor Cyan
-$authed = $false
-try {
-    $cfgPath = Join-Path $env:USERPROFILE ".docker\config.json"
-    if (Test-Path $cfgPath) {
-        $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json
-        if ($cfg.auths -and ($cfg.auths.PSObject.Properties.Name -match 'docker.io')) { $authed = $true }
-    }
-} catch { }
-if (-not $authed) {
-    Write-Host "  No hay sesion guardada. Ejecutando 'docker login'..." -ForegroundColor Yellow
-    docker login
-    if ($LASTEXITCODE -ne 0) { throw "docker login fallo" }
+$sessionUser = Get-DockerHubUser
+if (-not $sessionUser) {
+    Write-Host "  No hay sesion. Ejecutando 'docker login'..." -ForegroundColor Yellow
+    Write-Host "  (si todavia no tienes cuenta, creala en https://hub.docker.com)" -ForegroundColor DarkGray
+    Invoke-Docker login
+    $sessionUser = Get-DockerHubUser
 } else {
-    Write-Host "  sesion existente detectada" -ForegroundColor Green
+    Write-Host "  sesion activa como '$sessionUser'" -ForegroundColor Green
 }
+
+if (-not $DockerUser) { $DockerUser = $sessionUser }
+if (-not $DockerUser) {
+    throw "No se pudo determinar el usuario de Docker Hub. Pasalo a mano: -DockerUser <tu-usuario>"
+}
+
+# Si el usuario indicado no es el de la sesion, avisar ANTES de construir. El
+# push fallaria con 'denied: requested access to the resource is denied', un
+# mensaje que no menciona el desajuste y que llega varios minutos despues.
+if ($sessionUser -and $DockerUser -ne $sessionUser) {
+    Write-Host "  AVISO: -DockerUser '$DockerUser' no coincide con la sesion '$sessionUser'." -ForegroundColor Yellow
+    Write-Host "         El push fallara salvo que tengas permiso sobre ese espacio de nombres." -ForegroundColor Yellow
+}
+
+$ImageBase = "$DockerUser/reliability-component"
+Write-Host "  imagen   : ${ImageBase}:$Tag  (+ :latest)" -ForegroundColor Green
 
 # ------------------------------------------------------------ builder buildx -
 Write-Host "`n[3/4] Builder de buildx" -ForegroundColor Cyan
@@ -71,8 +79,14 @@ Write-Host "`n[3/4] Builder de buildx" -ForegroundColor Cyan
 $builders = docker buildx ls | Out-String
 if ($builders -notmatch 'lab8builder') {
     Write-Host "  creando builder 'lab8builder'..."
-    docker buildx create --name lab8builder --driver docker-container --bootstrap | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "No se pudo crear el builder de buildx" }
+    # SIN --bootstrap a proposito. Esa opcion arranca el contenedor de BuildKit
+    # y espera a que responda, pero con un limite de espera propio que en una
+    # maquina cargada se agota mientras el contenedor todavia se esta creando:
+    # falla con 'failed to list workers ... buildkitd.sock: no such file or
+    # directory' aunque el builder acabe quedando perfectamente sano segundos
+    # despues. Sin --bootstrap, es el propio 'buildx build' quien lo arranca, y
+    # ese si espera lo que haga falta.
+    Invoke-Docker buildx create --name lab8builder --driver docker-container
 } else {
     Write-Host "  'lab8builder' ya existe" -ForegroundColor Green
 }
@@ -83,17 +97,16 @@ if ($builders -notmatch 'lab8builder') {
 
 # -------------------------------------------------------------- build + push -
 Write-Host "`n[4/4] Construyendo y publicando" -ForegroundColor Cyan
-docker buildx build --builder lab8builder `
+Invoke-Docker buildx build --builder lab8builder `
     --platform $Platforms `
     --tag "${ImageBase}:$Tag" `
     --tag "${ImageBase}:latest" `
     --push `
     $ContextDir
-if ($LASTEXITCODE -ne 0) { throw "El build fallo" }
 
 Write-Host "`nImagen publicada." -ForegroundColor Green
 Write-Host "Verificacion del manifest list:" -ForegroundColor DarkGray
-docker buildx imagetools inspect "${ImageBase}:$Tag"
+Invoke-Docker buildx imagetools inspect "${ImageBase}:$Tag"
 
 # ------------------------------------------- sustitucion en los manifiestos --
 if (-not $SkipManifestUpdate) {

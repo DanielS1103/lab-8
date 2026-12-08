@@ -1,0 +1,5 @@
+=== §8.1 Simulacion de fallo de nodo — VALORES POR DEFECTO ===
+
+T0 = 2026-12-08T01:14:15Z  — se detiene el agente en machine-b
+k3s-agent detenido en machine-b
+

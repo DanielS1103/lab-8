@@ -83,3 +83,93 @@ function Assert-DockerRunning {
     Write-Host ""
     throw "Docker Desktop no llego a estar listo en $TimeoutSeconds s."
 }
+
+function Invoke-Docker {
+    <#
+        Ejecuta un comando de docker y lanza una excepcion solo si el CODIGO DE
+        SALIDA es distinto de cero.
+
+        Hace falta porque BuildKit escribe TODO su progreso de build en stderr,
+        no en stdout. En Windows PowerShell 5.1, en cuanto el stderr del script
+        se redirige -y basta con que quien lo invoca haga 'script.ps1 2>&1' o
+        lo canalice a un fichero- cada una de esas lineas se convierte en un
+        ErrorRecord de NativeCommandError. Con $ErrorActionPreference = 'Stop',
+        la primera linea de progreso aborta el build.
+
+        Para un ejecutable nativo, el unico indicador fiable de fracaso es
+        $LASTEXITCODE; el stderr es solo un canal de salida mas.
+    #>
+    # SIN [CmdletBinding()] y SIN bloque param() a proposito. Una funcion
+    # avanzada expone los parametros comunes de PowerShell, y entonces un flag
+    # corto de docker se intenta enlazar contra ellos: '-o' de 'docker save -o'
+    # choca con -OutVariable y -OutBuffer y falla con "el nombre de parametro
+    # 'o' es ambiguo", sin llegar nunca a ejecutar docker. Con la funcion
+    # simple, $args recoge todos los argumentos verbatim.
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & docker @args
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $old
+    }
+    if ($code -ne 0) {
+        throw "'docker $($args -join ' ')' fallo con codigo $code"
+    }
+}
+
+function Get-DockerHubUser {
+    <#
+        Devuelve el usuario de Docker Hub con sesion iniciada, o $null.
+
+        No basta con mirar 'auths' en ~/.docker/config.json: Docker Desktop usa
+        un ALMACEN DE CREDENCIALES externo ("credsStore": "desktop", que guarda
+        en el Administrador de credenciales de Windows), y en ese caso 'auths'
+        queda VACIO aunque la sesion exista. Comprobarlo solo ahi hace creer que
+        no hay sesion y dispara un 'docker login' innecesario.
+
+        Tampoco sirve 'docker info --format {{.Username}}': ese campo ya no
+        existe en el struct de info de Docker 29 y el template falla.
+
+        La via fiable es preguntarle al propio helper de credenciales.
+    #>
+    $cfgPath = Join-Path $env:USERPROFILE ".docker/config.json"
+    if (-not (Test-Path $cfgPath)) { return $null }
+
+    try { $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json } catch { return $null }
+
+    # 1) Almacen externo de credenciales.
+    if ($cfg.credsStore) {
+        $helper = "docker-credential-$($cfg.credsStore)"
+        if (Get-Command $helper -ErrorAction SilentlyContinue) {
+            $old = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                $raw = ("" | & $helper list) 2>$null | Out-String
+                if ($raw.Trim()) {
+                    $map = $raw | ConvertFrom-Json
+                    foreach ($prop in $map.PSObject.Properties) {
+                        if ($prop.Name -match 'index\.docker\.io/v1/?$' -and $prop.Value) {
+                            return [string]$prop.Value
+                        }
+                    }
+                }
+            } catch { } finally { $ErrorActionPreference = $old }
+        }
+    }
+
+    # 2) Credenciales en claro dentro de config.json (auth = base64 "usuario:token").
+    if ($cfg.auths) {
+        foreach ($prop in $cfg.auths.PSObject.Properties) {
+            if ($prop.Name -match 'docker\.io' -and $prop.Value.auth) {
+                try {
+                    $dec = [Text.Encoding]::UTF8.GetString(
+                        [Convert]::FromBase64String($prop.Value.auth))
+                    return $dec.Split(':')[0]
+                } catch { }
+            }
+        }
+    }
+
+    return $null
+}

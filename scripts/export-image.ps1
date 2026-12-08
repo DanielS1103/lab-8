@@ -52,17 +52,28 @@ Write-Host "`n[1/4] Comprobando el daemon de Docker" -ForegroundColor Cyan
 Assert-DockerRunning
 
 # ------------------------------------------------------------------- build ---
-# --load fuerza que la imagen quede en el daemon local y no solo en la cache
-# de build: sin el, 'docker save' no la encontraria.
+# --load            la imagen queda en el daemon local y no solo en la cache de
+#                   build; sin el, 'docker save' no la encontraria.
+# --platform        una sola plataforma. Todos los nodos del laboratorio son
+#                   x86_64 (VMs de VirtualBox y Standard_B1s de Azure).
+# --provenance=false
+# --sbom=false      CRITICO para esta via. Por defecto BuildKit adjunta
+#                   atestaciones de procedencia y SBOM, y para ello envuelve la
+#                   imagen en un INDICE OCI multi-plataforma que ademas incluye
+#                   una entrada falsa con plataforma 'unknown/unknown'. Ese
+#                   indice lo maneja bien un registro, pero 'k3s ctr images
+#                   import' no resuelve de el un manifiesto utilizable, y los
+#                   pods acaban fallando al arrancar pese a que la importacion
+#                   parecia haber ido bien. Desactivandolas se obtiene una
+#                   imagen plana de una sola plataforma, que es lo que containerd
+#                   espera de un tar importado a mano.
 Write-Host "`n[2/4] Construyendo $Ref" -ForegroundColor Cyan
-docker build --load -t $Ref $ContextDir
-if ($LASTEXITCODE -ne 0) { throw "El build fallo" }
+Invoke-Docker build --load --platform linux/amd64 --provenance=false --sbom=false -t $Ref $ContextDir
 
 # -------------------------------------------------------------------- save ---
 Write-Host "`n[3/4] Exportando a .tar" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
-docker save -o $OutFile $Ref
-if ($LASTEXITCODE -ne 0) { throw "docker save fallo" }
+Invoke-Docker save -o $OutFile $Ref
 $mb = [math]::Round((Get-Item $OutFile).Length / 1MB, 1)
 Write-Host "  $OutFile  ($mb MB)" -ForegroundColor Green
 

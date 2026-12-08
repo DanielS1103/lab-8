@@ -1,0 +1,299 @@
+$ kubectl get events --sort-by=.lastTimestamp
+
+LAST SEEN   TYPE      REASON                           OBJECT                                       MESSAGE
+59s         Normal    Scheduled                        pod/component-deployment-b764f6758-lnh4m     Successfully assigned default/component-deployment-b764f6758-lnh4m to machine-a
+50s         Normal    Scheduled                        pod/component-deployment-b764f6758-rrxrq     Successfully assigned default/component-deployment-b764f6758-rrxrq to machine-b
+9m32s       Normal    Starting                         node/machine-b                               
+17m         Normal    Scheduled                        pod/component-deployment-6f8df78b6f-d8rpq    Successfully assigned default/component-deployment-6f8df78b6f-d8rpq to machine-a
+23m         Normal    Scheduled                        pod/component-deployment-6f8df78b6f-qjnm2    Successfully assigned default/component-deployment-6f8df78b6f-qjnm2 to machine-a
+11m         Normal    Scheduled                        pod/component-deployment-576876dc5f-2gbt5    Successfully assigned default/component-deployment-576876dc5f-2gbt5 to machine-a
+27m         Normal    Scheduled                        pod/component-deployment-6f8df78b6f-b5q9m    Successfully assigned default/component-deployment-6f8df78b6f-b5q9m to machine-a
+17m         Normal    Scheduled                        pod/component-deployment-6f8df78b6f-r84hr    Successfully assigned default/component-deployment-6f8df78b6f-r84hr to machine-a
+2m24s       Normal    Scheduled                        pod/component-deployment-6f8df78b6f-q26q5    Successfully assigned default/component-deployment-6f8df78b6f-q26q5 to machine-a
+9m6s        Normal    Scheduled                        pod/component-deployment-6f8df78b6f-whtbq    Successfully assigned default/component-deployment-6f8df78b6f-whtbq to machine-a
+13m         Normal    Starting                         node/machine-b                               
+13m         Normal    Scheduled                        pod/component-deployment-576876dc5f-9bbfk    Successfully assigned default/component-deployment-576876dc5f-9bbfk to machine-a
+9m14s       Normal    Scheduled                        pod/component-deployment-6f8df78b6f-xqdpb    Successfully assigned default/component-deployment-6f8df78b6f-xqdpb to machine-b
+93s         Normal    Scheduled                        pod/component-deployment-6569db4cf6-wg5x6    Successfully assigned default/component-deployment-6569db4cf6-wg5x6 to machine-a
+105s        Normal    Scheduled                        pod/component-deployment-6569db4cf6-zfmcd    Successfully assigned default/component-deployment-6569db4cf6-zfmcd to machine-b
+29m         Normal    Starting                         node/machine-b                               
+24m         Normal    Scheduled                        pod/dns-probe                                Successfully assigned default/dns-probe to machine-b
+13m         Normal    Scheduled                        pod/component-deployment-576876dc5f-kcf9w    Successfully assigned default/component-deployment-576876dc5f-kcf9w to machine-b
+2m25s       Normal    Scheduled                        pod/component-deployment-6f8df78b6f-xzdwt    Successfully assigned default/component-deployment-6f8df78b6f-xzdwt to machine-a
+9m6s        Normal    Scheduled                        pod/component-deployment-6f8df78b6f-78jc2    Successfully assigned default/component-deployment-6f8df78b6f-78jc2 to machine-b
+2m25s       Normal    Scheduled                        pod/component-deployment-6f8df78b6f-5gmd7    Successfully assigned default/component-deployment-6f8df78b6f-5gmd7 to machine-a
+93s         Normal    Scheduled                        pod/component-deployment-6569db4cf6-t4hw2    Successfully assigned default/component-deployment-6569db4cf6-t4hw2 to machine-b
+105s        Normal    Scheduled                        pod/component-deployment-6569db4cf6-97xxg    Successfully assigned default/component-deployment-6569db4cf6-97xxg to machine-b
+55m         Normal    Starting                         node/machine-a                               
+30m         Normal    Starting                         node/machine-a                               
+13m         Normal    Scheduled                        pod/component-deployment-576876dc5f-ltshz    Successfully assigned default/component-deployment-576876dc5f-ltshz to machine-b
+50s         Normal    Scheduled                        pod/component-deployment-b764f6758-bpnm9     Successfully assigned default/component-deployment-b764f6758-bpnm9 to machine-b
+27m         Normal    Scheduled                        pod/component-deployment-6f8df78b6f-n74hl    Successfully assigned default/component-deployment-6f8df78b6f-n74hl to machine-b
+58s         Normal    Scheduled                        pod/component-deployment-b764f6758-d4nnd     Successfully assigned default/component-deployment-b764f6758-d4nnd to machine-a
+27m         Normal    Scheduled                        pod/component-deployment-6f8df78b6f-l6x65    Successfully assigned default/component-deployment-6f8df78b6f-l6x65 to machine-b
+11m         Normal    Scheduled                        pod/component-deployment-576876dc5f-28j5t    Successfully assigned default/component-deployment-576876dc5f-28j5t to machine-a
+27m         Normal    Scheduled                        pod/component-deployment-6f8df78b6f-srrwd    Successfully assigned default/component-deployment-6f8df78b6f-srrwd to machine-a
+11m         Normal    Scheduled                        pod/component-deployment-576876dc5f-s4dr4    Successfully assigned default/component-deployment-576876dc5f-s4dr4 to machine-a
+9m14s       Normal    Scheduled                        pod/component-deployment-6f8df78b6f-dmq6t    Successfully assigned default/component-deployment-6f8df78b6f-dmq6t to machine-b
+2m5s        Normal    Starting                         node/machine-b                               
+24m         Normal    Scheduled                        pod/dns-probe                                Successfully assigned default/dns-probe to machine-b
+13m         Normal    Scheduled                        pod/component-deployment-576876dc5f-rdxld    Successfully assigned default/component-deployment-576876dc5f-rdxld to machine-b
+55m         Normal    CertificateExpirationOK          node/machine-a                               Node and Certificate Authority certificates managed by k3s are OK
+55m         Normal    Starting                         node/machine-a                               Starting kubelet.
+55m         Warning   InvalidDiskCapacity              node/machine-a                               invalid capacity 0 on image filesystem
+55m         Normal    NodeHasSufficientMemory          node/machine-a                               Node machine-a status is now: NodeHasSufficientMemory
+55m         Normal    NodeHasNoDiskPressure            node/machine-a                               Node machine-a status is now: NodeHasNoDiskPressure
+55m         Normal    NodeHasSufficientPID             node/machine-a                               Node machine-a status is now: NodeHasSufficientPID
+55m         Normal    NodeAllocatableEnforced          node/machine-a                               Updated Node Allocatable limit across pods
+55m         Normal    NodeReady                        node/machine-a                               Node machine-a status is now: NodeReady
+55m         Normal    Synced                           node/machine-a                               Node synced successfully
+55m         Normal    NodePasswordValidationComplete   node/machine-a                               Deferred node password secret validation complete
+55m         Normal    RegisteredNode                   node/machine-a                               Node machine-a event: Registered Node machine-a in Controller
+30m         Normal    CertificateExpirationOK          node/machine-a                               Node and Certificate Authority certificates managed by k3s are OK
+30m         Normal    Starting                         node/machine-a                               Starting kubelet.
+30m         Normal    NodeAllocatableEnforced          node/machine-a                               Updated Node Allocatable limit across pods
+30m         Warning   InvalidDiskCapacity              node/machine-a                               invalid capacity 0 on image filesystem
+30m         Warning   Rebooted                         node/machine-a                               Node machine-a has been rebooted, boot id: 2f72cff8-acb2-4402-8da5-77f2d940a2f4
+30m         Normal    RegisteredNode                   node/machine-a                               Node machine-a event: Registered Node machine-a in Controller
+30m         Normal    NodePasswordValidationComplete   node/machine-a                               Deferred node password secret validation complete
+29m         Normal    NodeNotReady                     node/machine-a                               Node machine-a status is now: NodeNotReady
+29m         Normal    CertificateExpirationOK          node/machine-b                               Node and Certificate Authority certificates managed by k3s are OK
+29m         Normal    NodeHasSufficientPID             node/machine-b                               Node machine-b status is now: NodeHasSufficientPID
+29m         Normal    NodeHasNoDiskPressure            node/machine-b                               Node machine-b status is now: NodeHasNoDiskPressure
+29m         Normal    NodeAllocatableEnforced          node/machine-b                               Updated Node Allocatable limit across pods
+29m         Normal    NodeHasSufficientMemory          node/machine-b                               Node machine-b status is now: NodeHasSufficientMemory
+29m         Normal    Starting                         node/machine-b                               Starting kubelet.
+29m         Normal    Synced                           node/machine-b                               Node synced successfully
+29m         Normal    NodeReady                        node/machine-b                               Node machine-b status is now: NodeReady
+29m         Normal    NodeHasSufficientMemory          node/machine-a                               Node machine-a status is now: NodeHasSufficientMemory
+29m         Normal    NodeHasNoDiskPressure            node/machine-a                               Node machine-a status is now: NodeHasNoDiskPressure
+29m         Normal    NodeReady                        node/machine-a                               Node machine-a status is now: NodeReady
+29m         Normal    NodeHasSufficientPID             node/machine-a                               Node machine-a status is now: NodeHasSufficientPID
+28m         Normal    RegisteredNode                   node/machine-b                               Node machine-b event: Registered Node machine-b in Controller
+27m         Normal    ScalingReplicaSet                deployment/component-deployment              Scaled up replica set component-deployment-6f8df78b6f from 0 to 4
+27m         Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-l6x65
+27m         Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-srrwd
+27m         Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-n74hl
+27m         Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-b5q9m
+27m         Normal    Pulling                          pod/component-deployment-6f8df78b6f-b5q9m    Pulling image "danielxp13/reliability-component:v1"
+27m         Normal    Pulling                          pod/component-deployment-6f8df78b6f-srrwd    Pulling image "danielxp13/reliability-component:v1"
+27m         Normal    Pulling                          pod/component-deployment-6f8df78b6f-n74hl    Pulling image "danielxp13/reliability-component:v1"
+27m         Normal    Pulling                          pod/component-deployment-6f8df78b6f-l6x65    Pulling image "danielxp13/reliability-component:v1"
+25m         Normal    Pulled                           pod/component-deployment-6f8df78b6f-n74hl    Successfully pulled image "danielxp13/reliability-component:v1" in 2m14.589s (2m14.589s including waiting). Image size: 55372599 bytes.
+25m         Normal    Pulled                           pod/component-deployment-6f8df78b6f-l6x65    Successfully pulled image "danielxp13/reliability-component:v1" in 2m14.605s (2m14.605s including waiting). Image size: 55372599 bytes.
+25m         Normal    Started                          pod/component-deployment-6f8df78b6f-n74hl    Container started
+25m         Normal    Created                          pod/component-deployment-6f8df78b6f-l6x65    Container created
+25m         Normal    Started                          pod/component-deployment-6f8df78b6f-l6x65    Container started
+25m         Normal    Created                          pod/component-deployment-6f8df78b6f-n74hl    Container created
+24m         Normal    Pulled                           pod/component-deployment-6f8df78b6f-b5q9m    Successfully pulled image "danielxp13/reliability-component:v1" in 2m32.642s (2m32.642s including waiting). Image size: 55372599 bytes.
+24m         Normal    Pulled                           pod/component-deployment-6f8df78b6f-srrwd    Successfully pulled image "danielxp13/reliability-component:v1" in 2m32.438s (2m32.438s including waiting). Image size: 55372599 bytes.
+24m         Normal    Started                          pod/component-deployment-6f8df78b6f-srrwd    Container started
+24m         Normal    Created                          pod/component-deployment-6f8df78b6f-srrwd    Container created
+24m         Normal    Started                          pod/component-deployment-6f8df78b6f-b5q9m    Container started
+24m         Normal    Created                          pod/component-deployment-6f8df78b6f-b5q9m    Container created
+24m         Normal    Pulling                          pod/dns-probe                                Pulling image "busybox:1.36"
+24m         Normal    Pulled                           pod/dns-probe                                Successfully pulled image "busybox:1.36" in 5.086s (5.086s including waiting). Image size: 2217006 bytes.
+24m         Normal    Created                          pod/dns-probe                                Container created
+24m         Normal    Started                          pod/dns-probe                                Container started
+24m         Normal    Pulled                           pod/dns-probe                                Container image "busybox:1.36" already present on machine and can be accessed by the pod
+24m         Normal    Started                          pod/dns-probe                                Container started
+24m         Normal    Created                          pod/dns-probe                                Container created
+23m         Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-qjnm2
+23m         Normal    Killing                          pod/component-deployment-6f8df78b6f-b5q9m    Stopping container component
+23m         Normal    Pulled                           pod/component-deployment-6f8df78b6f-qjnm2    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+23m         Normal    Created                          pod/component-deployment-6f8df78b6f-qjnm2    Container created
+23m         Normal    Started                          pod/component-deployment-6f8df78b6f-qjnm2    Container started
+23m         Warning   Unhealthy                        pod/component-deployment-6f8df78b6f-b5q9m    Readiness probe failed: Get "http://10.42.0.9:8000/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+22m         Warning   NodeNotReady                     pod/component-deployment-6f8df78b6f-n74hl    Node is not ready
+22m         Warning   NodeNotReady                     pod/component-deployment-6f8df78b6f-l6x65    Node is not ready
+17m         Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-d8rpq
+17m         Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-r84hr
+17m         Normal    TaintManagerEviction             pod/component-deployment-6f8df78b6f-n74hl    Marking for deletion Pod default/component-deployment-6f8df78b6f-n74hl
+17m         Normal    TaintManagerEviction             pod/component-deployment-6f8df78b6f-l6x65    Marking for deletion Pod default/component-deployment-6f8df78b6f-l6x65
+17m         Normal    Pulled                           pod/component-deployment-6f8df78b6f-d8rpq    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+17m         Normal    Created                          pod/component-deployment-6f8df78b6f-d8rpq    Container created
+17m         Normal    Pulled                           pod/component-deployment-6f8df78b6f-r84hr    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+17m         Normal    Created                          pod/component-deployment-6f8df78b6f-r84hr    Container created
+17m         Normal    Started                          pod/component-deployment-6f8df78b6f-d8rpq    Container started
+17m         Normal    Started                          pod/component-deployment-6f8df78b6f-r84hr    Container started
+13m         Normal    CertificateExpirationOK          node/machine-b                               Node and Certificate Authority certificates managed by k3s are OK
+13m         Normal    NodeReady                        node/machine-b                               Node machine-b status is now: NodeReady
+13m         Normal    NodeHasSufficientPID             node/machine-b                               Node machine-b status is now: NodeHasSufficientPID
+13m         Normal    NodeHasNoDiskPressure            node/machine-b                               Node machine-b status is now: NodeHasNoDiskPressure
+13m         Normal    NodeHasSufficientMemory          node/machine-b                               Node machine-b status is now: NodeHasSufficientMemory
+13m         Normal    NodeAllocatableEnforced          node/machine-b                               Updated Node Allocatable limit across pods
+13m         Normal    Starting                         node/machine-b                               Starting kubelet.
+13m         Normal    Killing                          pod/component-deployment-6f8df78b6f-l6x65    Stopping container component
+13m         Normal    Killing                          pod/component-deployment-6f8df78b6f-n74hl    Stopping container component
+13m         Warning   FailedMount                      pod/component-deployment-6f8df78b6f-l6x65    MountVolume.SetUp failed for volume "kube-api-access-hnp6w" : object "default"/"kube-root-ca.crt" not registered
+13m         Warning   FailedMount                      pod/component-deployment-6f8df78b6f-n74hl    MountVolume.SetUp failed for volume "kube-api-access-2fhgd" : object "default"/"kube-root-ca.crt" not registered
+13m         Normal    Killing                          pod/component-deployment-6f8df78b6f-r84hr    Stopping container component
+13m         Normal    SuccessfulDelete                 replicaset/component-deployment-6f8df78b6f   Deleted pod: component-deployment-6f8df78b6f-r84hr
+13m         Normal    ScalingReplicaSet                deployment/component-deployment              Scaled up replica set component-deployment-576876dc5f from 0 to 1
+13m         Normal    SuccessfulCreate                 replicaset/component-deployment-576876dc5f   Created pod: component-deployment-576876dc5f-kcf9w
+13m         Normal    SuccessfulCreate                 replicaset/component-deployment-576876dc5f   Created pod: component-deployment-576876dc5f-rdxld
+13m         Normal    ScalingReplicaSet                deployment/component-deployment              Scaled up replica set component-deployment-576876dc5f from 1 to 2
+13m         Normal    Created                          pod/component-deployment-576876dc5f-kcf9w    Container created
+13m         Normal    Pulled                           pod/component-deployment-576876dc5f-kcf9w    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+13m         Normal    Pulled                           pod/component-deployment-576876dc5f-rdxld    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+13m         Normal    Created                          pod/component-deployment-576876dc5f-rdxld    Container created
+13m         Normal    Started                          pod/component-deployment-576876dc5f-kcf9w    Container started
+13m         Normal    Started                          pod/component-deployment-576876dc5f-rdxld    Container started
+13m         Normal    ScalingReplicaSet                deployment/component-deployment              Scaled up replica set component-deployment-576876dc5f from 2 to 3
+13m         Normal    SuccessfulCreate                 replicaset/component-deployment-576876dc5f   Created pod: component-deployment-576876dc5f-ltshz
+13m         Normal    SuccessfulDelete                 replicaset/component-deployment-6f8df78b6f   Deleted pod: component-deployment-6f8df78b6f-d8rpq
+13m         Normal    Killing                          pod/component-deployment-6f8df78b6f-d8rpq    Stopping container component
+13m         Normal    Started                          pod/component-deployment-576876dc5f-ltshz    Container started
+13m         Normal    Pulled                           pod/component-deployment-576876dc5f-ltshz    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+13m         Normal    Created                          pod/component-deployment-576876dc5f-ltshz    Container created
+13m         Normal    ScalingReplicaSet                deployment/component-deployment              Scaled up replica set component-deployment-576876dc5f from 3 to 4
+13m         Normal    ScalingReplicaSet                deployment/component-deployment              Scaled down replica set component-deployment-6f8df78b6f from 2 to 1
+13m         Normal    Killing                          pod/component-deployment-6f8df78b6f-srrwd    Stopping container component
+13m         Normal    SuccessfulDelete                 replicaset/component-deployment-6f8df78b6f   Deleted pod: component-deployment-6f8df78b6f-srrwd
+13m         Normal    SuccessfulCreate                 replicaset/component-deployment-576876dc5f   Created pod: component-deployment-576876dc5f-9bbfk
+13m         Normal    Pulled                           pod/component-deployment-576876dc5f-9bbfk    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+13m         Normal    SuccessfulDelete                 replicaset/component-deployment-6f8df78b6f   Deleted pod: component-deployment-6f8df78b6f-qjnm2
+13m         Normal    Created                          pod/component-deployment-576876dc5f-9bbfk    Container created
+13m         Normal    ScalingReplicaSet                deployment/component-deployment              Scaled down replica set component-deployment-6f8df78b6f from 1 to 0
+13m         Normal    Started                          pod/component-deployment-576876dc5f-9bbfk    Container started
+13m         Normal    Killing                          pod/component-deployment-6f8df78b6f-qjnm2    Stopping container component
+13m         Warning   Unhealthy                        pod/component-deployment-6f8df78b6f-srrwd    Readiness probe failed: Get "http://10.42.0.10:8000/healthz": dial tcp 10.42.0.10:8000: connect: connection refused
+11m         Warning   NodeNotReady                     pod/component-deployment-576876dc5f-rdxld    Node is not ready
+11m         Warning   NodeNotReady                     pod/component-deployment-576876dc5f-kcf9w    Node is not ready
+11m         Warning   NodeNotReady                     pod/component-deployment-576876dc5f-ltshz    Node is not ready
+11m         Normal    SuccessfulCreate                 replicaset/component-deployment-576876dc5f   Created pod: component-deployment-576876dc5f-2gbt5
+11m         Normal    TaintManagerEviction             pod/component-deployment-576876dc5f-rdxld    Marking for deletion Pod default/component-deployment-576876dc5f-rdxld
+11m         Normal    TaintManagerEviction             pod/component-deployment-576876dc5f-ltshz    Marking for deletion Pod default/component-deployment-576876dc5f-ltshz
+11m         Normal    TaintManagerEviction             pod/component-deployment-576876dc5f-kcf9w    Marking for deletion Pod default/component-deployment-576876dc5f-kcf9w
+11m         Normal    SuccessfulCreate                 replicaset/component-deployment-576876dc5f   Created pod: component-deployment-576876dc5f-s4dr4
+11m         Normal    SuccessfulCreate                 replicaset/component-deployment-576876dc5f   Created pod: component-deployment-576876dc5f-28j5t
+11m         Normal    Pulled                           pod/component-deployment-576876dc5f-s4dr4    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+11m         Normal    Created                          pod/component-deployment-576876dc5f-s4dr4    Container created
+11m         Normal    Started                          pod/component-deployment-576876dc5f-s4dr4    Container started
+11m         Normal    Pulled                           pod/component-deployment-576876dc5f-2gbt5    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+11m         Normal    Pulled                           pod/component-deployment-576876dc5f-28j5t    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+11m         Normal    Started                          pod/component-deployment-576876dc5f-2gbt5    Container started
+11m         Normal    Created                          pod/component-deployment-576876dc5f-28j5t    Container created
+11m         Normal    Started                          pod/component-deployment-576876dc5f-28j5t    Container started
+11m         Normal    Created                          pod/component-deployment-576876dc5f-2gbt5    Container created
+9m33s       Normal    CertificateExpirationOK          node/machine-b                               Node and Certificate Authority certificates managed by k3s are OK
+9m31s       Normal    NodeAllocatableEnforced          node/machine-b                               Updated Node Allocatable limit across pods
+9m31s       Normal    NodeHasSufficientMemory          node/machine-b                               Node machine-b status is now: NodeHasSufficientMemory
+9m31s       Normal    Starting                         node/machine-b                               Starting kubelet.
+9m31s       Normal    NodeHasSufficientPID             node/machine-b                               Node machine-b status is now: NodeHasSufficientPID
+9m31s       Normal    NodeHasNoDiskPressure            node/machine-b                               Node machine-b status is now: NodeHasNoDiskPressure
+9m31s       Normal    NodeReady                        node/machine-b                               Node machine-b status is now: NodeReady
+9m30s       Normal    Killing                          pod/component-deployment-576876dc5f-rdxld    Stopping container component
+9m30s       Normal    Killing                          pod/component-deployment-576876dc5f-ltshz    Stopping container component
+9m30s       Normal    Killing                          pod/component-deployment-576876dc5f-kcf9w    Stopping container component
+9m27s       Warning   FailedMount                      pod/component-deployment-576876dc5f-ltshz    MountVolume.SetUp failed for volume "kube-api-access-zp9hl" : object "default"/"kube-root-ca.crt" not registered
+9m27s       Warning   FailedMount                      pod/component-deployment-576876dc5f-kcf9w    MountVolume.SetUp failed for volume "kube-api-access-v5wzh" : object "default"/"kube-root-ca.crt" not registered
+9m27s       Warning   FailedMount                      pod/component-deployment-576876dc5f-rdxld    MountVolume.SetUp failed for volume "kube-api-access-2rvhg" : object "default"/"kube-root-ca.crt" not registered
+9m15s       Normal    SuccessfulDelete                 replicaset/component-deployment-576876dc5f   Deleted pod: component-deployment-576876dc5f-s4dr4
+9m15s       Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-xqdpb
+9m15s       Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-dmq6t
+9m15s       Normal    Killing                          pod/component-deployment-576876dc5f-s4dr4    Stopping container component
+9m15s       Normal    ScalingReplicaSet                deployment/component-deployment              Scaled up replica set component-deployment-6f8df78b6f from 0 to 1
+9m13s       Normal    Pulled                           pod/component-deployment-6f8df78b6f-dmq6t    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+9m13s       Normal    Started                          pod/component-deployment-6f8df78b6f-xqdpb    Container started
+9m13s       Normal    Created                          pod/component-deployment-6f8df78b6f-xqdpb    Container created
+9m13s       Normal    Pulled                           pod/component-deployment-6f8df78b6f-xqdpb    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+9m13s       Normal    Started                          pod/component-deployment-6f8df78b6f-dmq6t    Container started
+9m13s       Normal    Created                          pod/component-deployment-6f8df78b6f-dmq6t    Container created
+9m7s        Normal    SuccessfulDelete                 replicaset/component-deployment-576876dc5f   Deleted pod: component-deployment-576876dc5f-28j5t
+9m7s        Normal    Killing                          pod/component-deployment-576876dc5f-2gbt5    Stopping container component
+9m7s        Normal    SuccessfulDelete                 replicaset/component-deployment-576876dc5f   Deleted pod: component-deployment-576876dc5f-2gbt5
+9m7s        Normal    Killing                          pod/component-deployment-576876dc5f-28j5t    Stopping container component
+9m6s        Normal    Pulled                           pod/component-deployment-6f8df78b6f-78jc2    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+9m6s        Normal    Created                          pod/component-deployment-6f8df78b6f-78jc2    Container created
+9m5s        Normal    Started                          pod/component-deployment-6f8df78b6f-78jc2    Container started
+9m3s        Warning   Unhealthy                        pod/component-deployment-576876dc5f-2gbt5    Readiness probe failed: Get "http://10.42.0.18:8000/healthz": dial tcp 10.42.0.18:8000: connect: connection refused
+9m3s        Normal    Started                          pod/component-deployment-6f8df78b6f-whtbq    Container started
+9m3s        Normal    Created                          pod/component-deployment-6f8df78b6f-whtbq    Container created
+9m3s        Normal    Pulled                           pod/component-deployment-6f8df78b6f-whtbq    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+9m          Warning   Unhealthy                        pod/component-deployment-576876dc5f-9bbfk    Readiness probe failed: Get "http://10.42.0.16:8000/healthz": dial tcp 10.42.0.16:8000: connect: connection refused
+9m          Normal    Killing                          pod/component-deployment-576876dc5f-9bbfk    Stopping container component
+9m          Normal    SuccessfulDelete                 replicaset/component-deployment-576876dc5f   Deleted pod: component-deployment-576876dc5f-9bbfk
+7m26s       Warning   NodeNotReady                     pod/component-deployment-6f8df78b6f-78jc2    Node is not ready
+7m26s       Normal    NodeNotReady                     node/machine-b                               Node machine-b status is now: NodeNotReady
+7m25s       Warning   NodeNotReady                     pod/component-deployment-6f8df78b6f-xqdpb    Node is not ready
+7m25s       Warning   NodeNotReady                     pod/component-deployment-6f8df78b6f-dmq6t    Node is not ready
+2m25s       Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   (combined from similar events): Created pod: component-deployment-6f8df78b6f-q26q5
+2m25s       Normal    TaintManagerEviction             pod/component-deployment-6f8df78b6f-78jc2    Marking for deletion Pod default/component-deployment-6f8df78b6f-78jc2
+2m25s       Normal    TaintManagerEviction             pod/component-deployment-6f8df78b6f-xqdpb    Marking for deletion Pod default/component-deployment-6f8df78b6f-xqdpb
+2m25s       Normal    TaintManagerEviction             pod/component-deployment-6f8df78b6f-dmq6t    Marking for deletion Pod default/component-deployment-6f8df78b6f-dmq6t
+2m24s       Normal    Pulled                           pod/component-deployment-6f8df78b6f-q26q5    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+2m24s       Normal    Created                          pod/component-deployment-6f8df78b6f-q26q5    Container created
+2m24s       Normal    Pulled                           pod/component-deployment-6f8df78b6f-5gmd7    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+2m24s       Normal    Pulled                           pod/component-deployment-6f8df78b6f-xzdwt    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+2m23s       Normal    Started                          pod/component-deployment-6f8df78b6f-5gmd7    Container started
+2m23s       Normal    Created                          pod/component-deployment-6f8df78b6f-5gmd7    Container created
+2m23s       Normal    Started                          pod/component-deployment-6f8df78b6f-xzdwt    Container started
+2m23s       Normal    Created                          pod/component-deployment-6f8df78b6f-xzdwt    Container created
+2m23s       Normal    Started                          pod/component-deployment-6f8df78b6f-q26q5    Container started
+2m9s        Normal    CertificateExpirationOK          node/machine-b                               Node and Certificate Authority certificates managed by k3s are OK
+118s        Normal    Starting                         node/machine-b                               Starting kubelet.
+117s        Normal    NodeAllocatableEnforced          node/machine-b                               Updated Node Allocatable limit across pods
+117s        Normal    NodeHasNoDiskPressure            node/machine-b                               Node machine-b status is now: NodeHasNoDiskPressure
+117s        Normal    NodeReady                        node/machine-b                               Node machine-b status is now: NodeReady
+117s        Warning   Rebooted                         node/machine-b                               Node machine-b has been rebooted, boot id: be3a2e4e-345b-4ef1-b6af-9c295e4aae79
+117s        Normal    NodeHasSufficientMemory          node/machine-b                               Node machine-b status is now: NodeHasSufficientMemory
+117s        Normal    NodeHasSufficientPID             node/machine-b                               Node machine-b status is now: NodeHasSufficientPID
+116s        Warning   FailedMount                      pod/component-deployment-6f8df78b6f-xqdpb    MountVolume.SetUp failed for volume "kube-api-access-59flh" : object "default"/"kube-root-ca.crt" not registered
+116s        Warning   FailedMount                      pod/component-deployment-6f8df78b6f-dmq6t    MountVolume.SetUp failed for volume "kube-api-access-2c7zw" : object "default"/"kube-root-ca.crt" not registered
+116s        Warning   FailedMount                      pod/component-deployment-6f8df78b6f-78jc2    MountVolume.SetUp failed for volume "kube-api-access-sg29l" : object "default"/"kube-root-ca.crt" not registered
+106s        Normal    ScalingReplicaSet                deployment/component-deployment              Scaled down replica set component-deployment-6f8df78b6f from 4 to 3
+105s        Normal    SuccessfulCreate                 replicaset/component-deployment-6569db4cf6   Created pod: component-deployment-6569db4cf6-97xxg
+105s        Normal    SuccessfulCreate                 replicaset/component-deployment-6569db4cf6   Created pod: component-deployment-6569db4cf6-zfmcd
+105s        Normal    SuccessfulDelete                 replicaset/component-deployment-6f8df78b6f   Deleted pod: component-deployment-6f8df78b6f-xzdwt
+105s        Normal    Killing                          pod/component-deployment-6f8df78b6f-xzdwt    Stopping container component
+103s        Normal    Pulled                           pod/component-deployment-6569db4cf6-zfmcd    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+103s        Normal    Pulled                           pod/component-deployment-6569db4cf6-97xxg    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+102s        Normal    Created                          pod/component-deployment-6569db4cf6-zfmcd    Container created
+102s        Normal    Started                          pod/component-deployment-6569db4cf6-zfmcd    Container started
+102s        Normal    Started                          pod/component-deployment-6569db4cf6-97xxg    Container started
+102s        Normal    Created                          pod/component-deployment-6569db4cf6-97xxg    Container created
+94s         Normal    SuccessfulCreate                 replicaset/component-deployment-6569db4cf6   Created pod: component-deployment-6569db4cf6-wg5x6
+94s         Normal    Killing                          pod/component-deployment-6f8df78b6f-5gmd7    Stopping container component
+94s         Normal    Killing                          pod/component-deployment-6f8df78b6f-q26q5    Stopping container component
+94s         Normal    SuccessfulDelete                 replicaset/component-deployment-6f8df78b6f   Deleted pod: component-deployment-6f8df78b6f-5gmd7
+94s         Normal    SuccessfulDelete                 replicaset/component-deployment-6f8df78b6f   Deleted pod: component-deployment-6f8df78b6f-q26q5
+94s         Normal    ScalingReplicaSet                deployment/component-deployment              Scaled down replica set component-deployment-6f8df78b6f from 3 to 2
+94s         Normal    SuccessfulCreate                 replicaset/component-deployment-6569db4cf6   Created pod: component-deployment-6569db4cf6-t4hw2
+93s         Warning   Unhealthy                        pod/component-deployment-6f8df78b6f-q26q5    Readiness probe failed: Get "http://10.42.0.21:8000/healthz": dial tcp 10.42.0.21:8000: connect: connection refused
+92s         Normal    Pulled                           pod/component-deployment-6569db4cf6-wg5x6    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+92s         Normal    Created                          pod/component-deployment-6569db4cf6-wg5x6    Container created
+92s         Normal    Started                          pod/component-deployment-6569db4cf6-t4hw2    Container started
+92s         Warning   Unhealthy                        pod/component-deployment-6f8df78b6f-5gmd7    Readiness probe failed: Get "http://10.42.0.22:8000/healthz": dial tcp 10.42.0.22:8000: connect: connection refused
+92s         Normal    Created                          pod/component-deployment-6569db4cf6-t4hw2    Container created
+92s         Normal    Pulled                           pod/component-deployment-6569db4cf6-t4hw2    Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+91s         Normal    Started                          pod/component-deployment-6569db4cf6-wg5x6    Container started
+87s         Normal    Killing                          pod/component-deployment-6f8df78b6f-whtbq    Stopping container component
+87s         Normal    SuccessfulDelete                 replicaset/component-deployment-6f8df78b6f   Deleted pod: component-deployment-6f8df78b6f-whtbq
+59s         Normal    Killing                          pod/component-deployment-6569db4cf6-t4hw2    Stopping container component
+59s         Normal    SuccessfulDelete                 replicaset/component-deployment-6569db4cf6   Deleted pod: component-deployment-6569db4cf6-t4hw2
+59s         Normal    SuccessfulCreate                 replicaset/component-deployment-b764f6758    Created pod: component-deployment-b764f6758-lnh4m
+59s         Normal    SuccessfulCreate                 replicaset/component-deployment-b764f6758    Created pod: component-deployment-b764f6758-d4nnd
+59s         Normal    ScalingReplicaSet                deployment/component-deployment              (combined from similar events): Scaled up replica set component-deployment-b764f6758 from 1 to 2
+58s         Normal    Pulled                           pod/component-deployment-b764f6758-lnh4m     Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+57s         Normal    Pulled                           pod/component-deployment-b764f6758-d4nnd     Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+57s         Normal    Started                          pod/component-deployment-b764f6758-lnh4m     Container started
+57s         Normal    Created                          pod/component-deployment-b764f6758-lnh4m     Container created
+57s         Normal    Started                          pod/component-deployment-b764f6758-d4nnd     Container started
+57s         Normal    Created                          pod/component-deployment-b764f6758-d4nnd     Container created
+51s         Normal    SuccessfulDelete                 replicaset/component-deployment-6569db4cf6   Deleted pod: component-deployment-6569db4cf6-wg5x6
+51s         Normal    SuccessfulCreate                 replicaset/component-deployment-b764f6758    Created pod: component-deployment-b764f6758-bpnm9
+51s         Normal    Killing                          pod/component-deployment-6569db4cf6-wg5x6    Stopping container component
+51s         Normal    Killing                          pod/component-deployment-6569db4cf6-zfmcd    Stopping container component
+51s         Normal    SuccessfulDelete                 replicaset/component-deployment-6569db4cf6   Deleted pod: component-deployment-6569db4cf6-zfmcd
+51s         Normal    SuccessfulCreate                 replicaset/component-deployment-b764f6758    Created pod: component-deployment-b764f6758-rrxrq
+50s         Warning   Unhealthy                        pod/component-deployment-6569db4cf6-zfmcd    Readiness probe failed: Get "http://10.42.1.14:8000/healthz": dial tcp 10.42.1.14:8000: connect: connection refused
+46s         Normal    Pulled                           pod/component-deployment-b764f6758-bpnm9     Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+46s         Normal    Started                          pod/component-deployment-b764f6758-rrxrq     Container started
+46s         Normal    Created                          pod/component-deployment-b764f6758-rrxrq     Container created
+46s         Normal    Pulled                           pod/component-deployment-b764f6758-rrxrq     Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+46s         Normal    Created                          pod/component-deployment-b764f6758-bpnm9     Container created
+46s         Normal    Started                          pod/component-deployment-b764f6758-bpnm9     Container started
+40s         Normal    SuccessfulDelete                 replicaset/component-deployment-6569db4cf6   Deleted pod: component-deployment-6569db4cf6-97xxg
+40s         Normal    Killing                          pod/component-deployment-6569db4cf6-97xxg    Stopping container component
+40s         Warning   Unhealthy                        pod/component-deployment-6569db4cf6-97xxg    Readiness probe failed: Get "http://10.42.1.15:8000/healthz": dial tcp 10.42.1.15:8000: connect: connection refused

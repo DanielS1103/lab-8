@@ -1,0 +1,5 @@
+$ kubectl get endpoints component-service
+
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME                ENDPOINTS                                                     AGE
+component-service   10.42.0.25:8000,10.42.0.26:8000,10.42.1.17:8000 + 1 more...   27m

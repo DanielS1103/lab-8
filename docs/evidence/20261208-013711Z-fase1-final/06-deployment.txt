@@ -1,0 +1,55 @@
+$ kubectl describe deployment component-deployment
+
+Name:                   component-deployment
+Namespace:              default
+CreationTimestamp:      Mon, 07 Dec 2026 20:09:43 -0500
+Labels:                 app=reliability-component
+Annotations:            deployment.kubernetes.io/revision: 5
+Selector:               app=reliability-component
+Replicas:               4 desired | 4 updated | 4 total | 4 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:       app=reliability-component
+  Annotations:  kubectl.kubernetes.io/restartedAt: 2026-12-07T20:35:28-05:00
+  Containers:
+   component:
+    Image:      danielxp13/reliability-component:v1
+    Port:       8000/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      memory:  192Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Liveness:   http-get http://:8000/healthz delay=10s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8000/healthz delay=3s timeout=1s period=5s #success=1 #failure=2
+    Environment:
+      NODE_NAME:                 (v1:spec.nodeName)
+    Mounts:                     <none>
+  Volumes:                      <none>
+  Topology Spread Constraints:  kubernetes.io/hostname:DoNotSchedule when max skew 1 is exceeded for selector app=reliability-component
+  Node-Selectors:               <none>
+  Tolerations:                  <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  component-deployment-6f8df78b6f (0/0 replicas created), component-deployment-576876dc5f (0/0 replicas created), component-deployment-6569db4cf6 (0/0 replicas created)
+NewReplicaSet:   component-deployment-b764f6758 (4/4 replicas created)
+Events:
+  Type    Reason             Age                   From                   Message
+  ----    ------             ----                  ----                   -------
+  Normal  ScalingReplicaSet  27m                   deployment-controller  Scaled up replica set component-deployment-6f8df78b6f from 0 to 4
+  Normal  ScalingReplicaSet  13m                   deployment-controller  Scaled up replica set component-deployment-576876dc5f from 0 to 1
+  Normal  ScalingReplicaSet  13m                   deployment-controller  Scaled up replica set component-deployment-576876dc5f from 1 to 2
+  Normal  ScalingReplicaSet  13m                   deployment-controller  Scaled up replica set component-deployment-576876dc5f from 2 to 3
+  Normal  ScalingReplicaSet  13m                   deployment-controller  Scaled down replica set component-deployment-6f8df78b6f from 2 to 1
+  Normal  ScalingReplicaSet  13m                   deployment-controller  Scaled up replica set component-deployment-576876dc5f from 3 to 4
+  Normal  ScalingReplicaSet  13m                   deployment-controller  Scaled down replica set component-deployment-6f8df78b6f from 1 to 0
+  Normal  ScalingReplicaSet  9m14s                 deployment-controller  Scaled up replica set component-deployment-6f8df78b6f from 0 to 1
+  Normal  ScalingReplicaSet  105s (x2 over 13m)    deployment-controller  Scaled down replica set component-deployment-6f8df78b6f from 4 to 3
+  Normal  ScalingReplicaSet  93s (x2 over 13m)     deployment-controller  Scaled down replica set component-deployment-6f8df78b6f from 3 to 2
+  Normal  ScalingReplicaSet  58s (x16 over 9m14s)  deployment-controller  (combined from similar events): Scaled up replica set component-deployment-b764f6758 from 1 to 2

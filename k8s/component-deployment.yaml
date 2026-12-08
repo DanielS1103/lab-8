@@ -1,4 +1,4 @@
-# Laboratory 8 — §6.1 Deployment Manifest
+﻿# Laboratory 8 — §6.1 Deployment Manifest
 #
 # Aqui se configuran dos de los cuatro sub-patrones del patron Cluster:
 #
@@ -53,7 +53,7 @@ spec:
                 topologyKey: "kubernetes.io/hostname"
       containers:
         - name: component
-          image: DOCKERHUB_USER/reliability-component:v1
+          image: danielxp13/reliability-component:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000

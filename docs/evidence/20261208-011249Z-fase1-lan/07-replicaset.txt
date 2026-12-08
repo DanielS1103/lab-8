@@ -1,0 +1,4 @@
+$ kubectl get replicaset -o wide
+
+NAME                              DESIRED   CURRENT   READY   AGE    CONTAINERS   IMAGES                                SELECTOR
+component-deployment-6f8df78b6f   4         4         4       3m9s   component    danielxp13/reliability-component:v1   app=reliability-component,pod-template-hash=6f8df78b6f

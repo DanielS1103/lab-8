@@ -1,0 +1,43 @@
+$ kubectl describe deployment component-deployment
+
+Name:                   component-deployment
+Namespace:              default
+CreationTimestamp:      Mon, 07 Dec 2026 20:09:43 -0500
+Labels:                 app=reliability-component
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=reliability-component
+Replicas:               4 desired | 4 updated | 4 total | 4 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=reliability-component
+  Containers:
+   component:
+    Image:      danielxp13/reliability-component:v1
+    Port:       8000/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      memory:  192Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Liveness:   http-get http://:8000/healthz delay=10s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8000/healthz delay=3s timeout=1s period=5s #success=1 #failure=2
+    Environment:
+      NODE_NAME:    (v1:spec.nodeName)
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   component-deployment-6f8df78b6f (4/4 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  3m6s  deployment-controller  Scaled up replica set component-deployment-6f8df78b6f from 0 to 4

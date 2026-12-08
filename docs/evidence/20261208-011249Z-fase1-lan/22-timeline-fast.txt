@@ -1,0 +1,30 @@
+=== §8 contraste: MISMO fallo con tolerationSeconds = 20 ===
+Reparto antes del fallo: 1 pod en machine-a, 3 en machine-b (se pierde el 75% de la capacidad)
+
+T0 = 2026-12-08T01:24:32Z
+  machine-b detenida
+
+t(s)     machine-b  pods                       detalle
+2        Ready      4 ready / 4 Running / 1 en machine-a 
+49       NotReady   4 ready / 4 Running / 1 en machine-a node.kubernetes.io/unreachable:NoSchedule node.kubernetes.io/unreachable:NoExecute 
+69       NotReady   4 ready / 4 Running / 4 en machine-a node.kubernetes.io/unreachable:NoSchedule node.kubernetes.io/unreachable:NoExecute 
+81       NotReady   7 ready / 4 Running / 4 en machine-a node.kubernetes.io/unreachable:NoSchedule node.kubernetes.io/unreachable:NoExecute 
+190      NotReady   7 ready / 4 Running / 4 en machine-a node.kubernetes.io/unreachable:NoExecute 
+
+=== Estado final ===
+NAME                                    READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+component-deployment-576876dc5f-28j5t   1/1     Running   0          2m9s    10.42.0.19   machine-a   <none>           <none>
+component-deployment-576876dc5f-2gbt5   1/1     Running   0          2m9s    10.42.0.18   machine-a   <none>           <none>
+component-deployment-576876dc5f-9bbfk   1/1     Running   0          3m51s   10.42.0.16   machine-a   <none>           <none>
+component-deployment-576876dc5f-s4dr4   1/1     Running   0          2m9s    10.42.0.17   machine-a   <none>           <none>
+
+2026-12-08T01:25:20Z   component-deployment-576876dc5f-rdxld   NodeNotReady
+2026-12-08T01:25:20Z   machine-b                               NodeNotReady
+2026-12-08T01:25:20Z   component-deployment-576876dc5f-kcf9w   NodeNotReady
+2026-12-08T01:25:20Z   component-deployment-576876dc5f-ltshz   NodeNotReady
+2026-12-08T01:25:40Z   component-deployment-576876dc5f         SuccessfulCreate
+2026-12-08T01:25:40Z   component-deployment-576876dc5f-kcf9w   TaintManagerEviction
+2026-12-08T01:25:40Z   component-deployment-576876dc5f-rdxld   TaintManagerEviction
+2026-12-08T01:25:40Z   component-deployment-576876dc5f         SuccessfulCreate
+2026-12-08T01:25:40Z   component-deployment-576876dc5f-ltshz   TaintManagerEviction
+2026-12-08T01:25:40Z   component-deployment-576876dc5f         SuccessfulCreate

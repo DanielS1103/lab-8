@@ -1,0 +1,15 @@
+$ kubectl get endpointslices -l kubernetes.io/service-name=component-service -o jsonpath=...
+  (machine-b NotReady desde t=44s; se comprueba quien sigue en el pool del balanceador)
+
+01:18:05Z
+10.42.1.3  nodo=machine-b  ready=false
+10.42.1.2  nodo=machine-b  ready=false
+10.42.0.10  nodo=machine-a  ready=true
+10.42.0.13  nodo=machine-a  ready=true
+
+$ kubectl get pods -o wide
+NAME                                    READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+component-deployment-6f8df78b6f-l6x65   1/1     Running   0          8m23s   10.42.1.2    machine-b   <none>           <none>
+component-deployment-6f8df78b6f-n74hl   1/1     Running   0          8m21s   10.42.1.3    machine-b   <none>           <none>
+component-deployment-6f8df78b6f-qjnm2   1/1     Running   0          4m11s   10.42.0.13   machine-a   <none>           <none>
+component-deployment-6f8df78b6f-srrwd   1/1     Running   0          8m21s   10.42.0.10   machine-a   <none>           <none>

@@ -1,0 +1,219 @@
+=== Load test: 200 peticiones a http://192.168.56.10:30080 ===
+
+  1  component-deployment-b764f6758-lnh4m       machine-a
+  2  component-deployment-b764f6758-bpnm9       machine-b
+  3  component-deployment-b764f6758-d4nnd       machine-a
+  4  component-deployment-b764f6758-bpnm9       machine-b
+  5  component-deployment-b764f6758-rrxrq       machine-b
+  6  component-deployment-b764f6758-rrxrq       machine-b
+  7  component-deployment-b764f6758-lnh4m       machine-a
+  8  component-deployment-b764f6758-d4nnd       machine-a
+  9  component-deployment-b764f6758-bpnm9       machine-b
+ 10  component-deployment-b764f6758-d4nnd       machine-a
+ 11  component-deployment-b764f6758-lnh4m       machine-a
+ 12  component-deployment-b764f6758-lnh4m       machine-a
+ 13  component-deployment-b764f6758-d4nnd       machine-a
+ 14  component-deployment-b764f6758-bpnm9       machine-b
+ 15  component-deployment-b764f6758-rrxrq       machine-b
+ 16  component-deployment-b764f6758-d4nnd       machine-a
+ 17  component-deployment-b764f6758-bpnm9       machine-b
+ 18  component-deployment-b764f6758-d4nnd       machine-a
+ 19  component-deployment-b764f6758-rrxrq       machine-b
+ 20  component-deployment-b764f6758-d4nnd       machine-a
+ 21  component-deployment-b764f6758-lnh4m       machine-a
+ 22  component-deployment-b764f6758-rrxrq       machine-b
+ 23  component-deployment-b764f6758-d4nnd       machine-a
+ 24  component-deployment-b764f6758-lnh4m       machine-a
+ 25  component-deployment-b764f6758-lnh4m       machine-a
+ 26  component-deployment-b764f6758-lnh4m       machine-a
+ 27  component-deployment-b764f6758-d4nnd       machine-a
+ 28  component-deployment-b764f6758-lnh4m       machine-a
+ 29  component-deployment-b764f6758-bpnm9       machine-b
+ 30  component-deployment-b764f6758-bpnm9       machine-b
+ 31  component-deployment-b764f6758-lnh4m       machine-a
+ 32  component-deployment-b764f6758-lnh4m       machine-a
+ 33  component-deployment-b764f6758-lnh4m       machine-a
+ 34  component-deployment-b764f6758-bpnm9       machine-b
+ 35  component-deployment-b764f6758-lnh4m       machine-a
+ 36  component-deployment-b764f6758-lnh4m       machine-a
+ 37  component-deployment-b764f6758-d4nnd       machine-a
+ 38  component-deployment-b764f6758-bpnm9       machine-b
+ 39  component-deployment-b764f6758-d4nnd       machine-a
+ 40  component-deployment-b764f6758-rrxrq       machine-b
+ 41  component-deployment-b764f6758-bpnm9       machine-b
+ 42  component-deployment-b764f6758-bpnm9       machine-b
+ 43  component-deployment-b764f6758-lnh4m       machine-a
+ 44  component-deployment-b764f6758-bpnm9       machine-b
+ 45  component-deployment-b764f6758-bpnm9       machine-b
+ 46  component-deployment-b764f6758-bpnm9       machine-b
+ 47  component-deployment-b764f6758-lnh4m       machine-a
+ 48  component-deployment-b764f6758-rrxrq       machine-b
+ 49  component-deployment-b764f6758-d4nnd       machine-a
+ 50  component-deployment-b764f6758-rrxrq       machine-b
+ 51  component-deployment-b764f6758-lnh4m       machine-a
+ 52  component-deployment-b764f6758-d4nnd       machine-a
+ 53  component-deployment-b764f6758-d4nnd       machine-a
+ 54  component-deployment-b764f6758-d4nnd       machine-a
+ 55  component-deployment-b764f6758-bpnm9       machine-b
+ 56  component-deployment-b764f6758-rrxrq       machine-b
+ 57  component-deployment-b764f6758-d4nnd       machine-a
+ 58  component-deployment-b764f6758-bpnm9       machine-b
+ 59  component-deployment-b764f6758-lnh4m       machine-a
+ 60  component-deployment-b764f6758-lnh4m       machine-a
+ 61  component-deployment-b764f6758-bpnm9       machine-b
+ 62  component-deployment-b764f6758-rrxrq       machine-b
+ 63  component-deployment-b764f6758-bpnm9       machine-b
+ 64  component-deployment-b764f6758-lnh4m       machine-a
+ 65  component-deployment-b764f6758-lnh4m       machine-a
+ 66  component-deployment-b764f6758-d4nnd       machine-a
+ 67  component-deployment-b764f6758-rrxrq       machine-b
+ 68  component-deployment-b764f6758-bpnm9       machine-b
+ 69  component-deployment-b764f6758-bpnm9       machine-b
+ 70  component-deployment-b764f6758-bpnm9       machine-b
+ 71  component-deployment-b764f6758-bpnm9       machine-b
+ 72  component-deployment-b764f6758-d4nnd       machine-a
+ 73  component-deployment-b764f6758-lnh4m       machine-a
+ 74  component-deployment-b764f6758-rrxrq       machine-b
+ 75  component-deployment-b764f6758-bpnm9       machine-b
+ 76  component-deployment-b764f6758-d4nnd       machine-a
+ 77  component-deployment-b764f6758-lnh4m       machine-a
+ 78  component-deployment-b764f6758-d4nnd       machine-a
+ 79  component-deployment-b764f6758-d4nnd       machine-a
+ 80  component-deployment-b764f6758-rrxrq       machine-b
+ 81  component-deployment-b764f6758-d4nnd       machine-a
+ 82  component-deployment-b764f6758-d4nnd       machine-a
+ 83  component-deployment-b764f6758-bpnm9       machine-b
+ 84  component-deployment-b764f6758-d4nnd       machine-a
+ 85  component-deployment-b764f6758-bpnm9       machine-b
+ 86  component-deployment-b764f6758-lnh4m       machine-a
+ 87  component-deployment-b764f6758-lnh4m       machine-a
+ 88  component-deployment-b764f6758-d4nnd       machine-a
+ 89  component-deployment-b764f6758-bpnm9       machine-b
+ 90  component-deployment-b764f6758-rrxrq       machine-b
+ 91  component-deployment-b764f6758-bpnm9       machine-b
+ 92  component-deployment-b764f6758-lnh4m       machine-a
+ 93  component-deployment-b764f6758-rrxrq       machine-b
+ 94  component-deployment-b764f6758-bpnm9       machine-b
+ 95  component-deployment-b764f6758-rrxrq       machine-b
+ 96  component-deployment-b764f6758-rrxrq       machine-b
+ 97  component-deployment-b764f6758-d4nnd       machine-a
+ 98  component-deployment-b764f6758-d4nnd       machine-a
+ 99  component-deployment-b764f6758-bpnm9       machine-b
+100  component-deployment-b764f6758-lnh4m       machine-a
+101  component-deployment-b764f6758-rrxrq       machine-b
+102  component-deployment-b764f6758-bpnm9       machine-b
+103  component-deployment-b764f6758-lnh4m       machine-a
+104  component-deployment-b764f6758-d4nnd       machine-a
+105  component-deployment-b764f6758-lnh4m       machine-a
+106  component-deployment-b764f6758-bpnm9       machine-b
+107  component-deployment-b764f6758-d4nnd       machine-a
+108  component-deployment-b764f6758-bpnm9       machine-b
+109  component-deployment-b764f6758-rrxrq       machine-b
+110  component-deployment-b764f6758-rrxrq       machine-b
+111  component-deployment-b764f6758-lnh4m       machine-a
+112  component-deployment-b764f6758-bpnm9       machine-b
+113  component-deployment-b764f6758-rrxrq       machine-b
+114  component-deployment-b764f6758-rrxrq       machine-b
+115  component-deployment-b764f6758-bpnm9       machine-b
+116  component-deployment-b764f6758-rrxrq       machine-b
+117  component-deployment-b764f6758-lnh4m       machine-a
+118  component-deployment-b764f6758-bpnm9       machine-b
+119  component-deployment-b764f6758-d4nnd       machine-a
+120  component-deployment-b764f6758-d4nnd       machine-a
+121  component-deployment-b764f6758-bpnm9       machine-b
+122  component-deployment-b764f6758-bpnm9       machine-b
+123  component-deployment-b764f6758-rrxrq       machine-b
+124  component-deployment-b764f6758-lnh4m       machine-a
+125  component-deployment-b764f6758-rrxrq       machine-b
+126  component-deployment-b764f6758-lnh4m       machine-a
+127  component-deployment-b764f6758-rrxrq       machine-b
+128  component-deployment-b764f6758-bpnm9       machine-b
+129  component-deployment-b764f6758-lnh4m       machine-a
+130  component-deployment-b764f6758-rrxrq       machine-b
+131  component-deployment-b764f6758-rrxrq       machine-b
+132  component-deployment-b764f6758-lnh4m       machine-a
+133  component-deployment-b764f6758-lnh4m       machine-a
+134  component-deployment-b764f6758-lnh4m       machine-a
+135  component-deployment-b764f6758-rrxrq       machine-b
+136  component-deployment-b764f6758-rrxrq       machine-b
+137  component-deployment-b764f6758-lnh4m       machine-a
+138  component-deployment-b764f6758-lnh4m       machine-a
+139  component-deployment-b764f6758-rrxrq       machine-b
+140  component-deployment-b764f6758-lnh4m       machine-a
+141  component-deployment-b764f6758-lnh4m       machine-a
+142  component-deployment-b764f6758-bpnm9       machine-b
+143  component-deployment-b764f6758-lnh4m       machine-a
+144  component-deployment-b764f6758-lnh4m       machine-a
+145  component-deployment-b764f6758-bpnm9       machine-b
+146  component-deployment-b764f6758-lnh4m       machine-a
+147  component-deployment-b764f6758-d4nnd       machine-a
+148  component-deployment-b764f6758-bpnm9       machine-b
+149  component-deployment-b764f6758-rrxrq       machine-b
+150  component-deployment-b764f6758-lnh4m       machine-a
+151  component-deployment-b764f6758-rrxrq       machine-b
+152  component-deployment-b764f6758-bpnm9       machine-b
+153  component-deployment-b764f6758-lnh4m       machine-a
+154  component-deployment-b764f6758-rrxrq       machine-b
+155  component-deployment-b764f6758-d4nnd       machine-a
+156  component-deployment-b764f6758-d4nnd       machine-a
+157  component-deployment-b764f6758-rrxrq       machine-b
+158  component-deployment-b764f6758-d4nnd       machine-a
+159  component-deployment-b764f6758-lnh4m       machine-a
+160  component-deployment-b764f6758-d4nnd       machine-a
+161  component-deployment-b764f6758-bpnm9       machine-b
+162  component-deployment-b764f6758-lnh4m       machine-a
+163  component-deployment-b764f6758-rrxrq       machine-b
+164  component-deployment-b764f6758-rrxrq       machine-b
+165  component-deployment-b764f6758-bpnm9       machine-b
+166  component-deployment-b764f6758-rrxrq       machine-b
+167  component-deployment-b764f6758-rrxrq       machine-b
+168  component-deployment-b764f6758-lnh4m       machine-a
+169  component-deployment-b764f6758-rrxrq       machine-b
+170  component-deployment-b764f6758-d4nnd       machine-a
+171  component-deployment-b764f6758-bpnm9       machine-b
+172  component-deployment-b764f6758-lnh4m       machine-a
+173  component-deployment-b764f6758-d4nnd       machine-a
+174  component-deployment-b764f6758-rrxrq       machine-b
+175  component-deployment-b764f6758-d4nnd       machine-a
+176  component-deployment-b764f6758-bpnm9       machine-b
+177  component-deployment-b764f6758-lnh4m       machine-a
+178  component-deployment-b764f6758-bpnm9       machine-b
+179  component-deployment-b764f6758-bpnm9       machine-b
+180  component-deployment-b764f6758-bpnm9       machine-b
+181  component-deployment-b764f6758-d4nnd       machine-a
+182  component-deployment-b764f6758-bpnm9       machine-b
+183  component-deployment-b764f6758-bpnm9       machine-b
+184  component-deployment-b764f6758-rrxrq       machine-b
+185  component-deployment-b764f6758-bpnm9       machine-b
+186  component-deployment-b764f6758-bpnm9       machine-b
+187  component-deployment-b764f6758-rrxrq       machine-b
+188  component-deployment-b764f6758-lnh4m       machine-a
+189  component-deployment-b764f6758-rrxrq       machine-b
+190  component-deployment-b764f6758-rrxrq       machine-b
+191  component-deployment-b764f6758-d4nnd       machine-a
+192  component-deployment-b764f6758-lnh4m       machine-a
+193  component-deployment-b764f6758-bpnm9       machine-b
+194  component-deployment-b764f6758-d4nnd       machine-a
+195  component-deployment-b764f6758-lnh4m       machine-a
+196  component-deployment-b764f6758-d4nnd       machine-a
+197  component-deployment-b764f6758-d4nnd       machine-a
+198  component-deployment-b764f6758-lnh4m       machine-a
+199  component-deployment-b764f6758-bpnm9       machine-b
+200  component-deployment-b764f6758-rrxrq       machine-b
+
+=== Reparto por POD (evidencia de Replication + Load Balancing) ===
+    55  component-deployment-b764f6758-lnh4m
+    55  component-deployment-b764f6758-bpnm9
+    46  component-deployment-b764f6758-rrxrq
+    44  component-deployment-b764f6758-d4nnd
+
+=== Reparto por NODO (evidencia de Hot Spare entre nodos) ===
+   101  machine-b
+    99  machine-a
+
+=== Resumen ===
+  peticiones OK   : 200/200
+  fallidas        : 0
+  pods distintos  : 4
+  nodos distintos : 2
+  esperado por pod: ~50 (reparto aleatorio, no exacto)

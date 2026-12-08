@@ -1,0 +1,12 @@
+=== Caida REAL de maquina: VBoxManage controlvm machine-b poweroff ===
+T0 = 2026-12-08T01:28:59Z
+
+t(s)     machine-b  endpoints ready=true en el pool
+1        Ready      4 de 4
+50       NotReady   1 de 4
+
+NAME                                    READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+component-deployment-6f8df78b6f-78jc2   1/1     Running   0          5m14s   10.42.1.12   machine-b   <none>           <none>
+component-deployment-6f8df78b6f-dmq6t   1/1     Running   0          5m22s   10.42.1.11   machine-b   <none>           <none>
+component-deployment-6f8df78b6f-whtbq   1/1     Running   0          5m14s   10.42.0.20   machine-a   <none>           <none>
+component-deployment-6f8df78b6f-xqdpb   1/1     Running   0          5m22s   10.42.1.10   machine-b   <none>           <none>

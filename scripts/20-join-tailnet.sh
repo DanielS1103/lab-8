@@ -26,7 +26,10 @@
 set -euo pipefail
 
 ROLE="${ROLE:-}"
-NODE_NAME="${NODE_NAME:-$(hostname)}"
+# hostname -s y no hostname: la instalacion desatendida de Ubuntu deja un FQDN
+# (machine-a.lab8.local). Usar el FQDN registraria un nodo NUEVO en vez de
+# reutilizar el existente, y Tailscale rechaza los puntos en --hostname.
+NODE_NAME="${NODE_NAME:-$(hostname -s 2>/dev/null || hostname | cut -d. -f1)}"
 SERVER_TS_IP="${SERVER_TS_IP:-}"
 K3S_TOKEN="${K3S_TOKEN:-}"
 TS_AUTHKEY="${TS_AUTHKEY:-}"

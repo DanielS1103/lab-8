@@ -1,0 +1,63 @@
+$ kubectl get events --sort-by=.lastTimestamp
+
+LAST SEEN   TYPE      REASON                           OBJECT                                       MESSAGE
+3m6s        Normal    Scheduled                        pod/component-deployment-6f8df78b6f-n74hl    Successfully assigned default/component-deployment-6f8df78b6f-n74hl to machine-b
+4m39s       Normal    Starting                         node/machine-b                               
+3m6s        Normal    Scheduled                        pod/component-deployment-6f8df78b6f-b5q9m    Successfully assigned default/component-deployment-6f8df78b6f-b5q9m to machine-a
+3m6s        Normal    Scheduled                        pod/component-deployment-6f8df78b6f-srrwd    Successfully assigned default/component-deployment-6f8df78b6f-srrwd to machine-a
+30m         Normal    Starting                         node/machine-a                               
+3m6s        Normal    Scheduled                        pod/component-deployment-6f8df78b6f-l6x65    Successfully assigned default/component-deployment-6f8df78b6f-l6x65 to machine-b
+6m21s       Normal    Starting                         node/machine-a                               
+30m         Normal    CertificateExpirationOK          node/machine-a                               Node and Certificate Authority certificates managed by k3s are OK
+30m         Warning   InvalidDiskCapacity              node/machine-a                               invalid capacity 0 on image filesystem
+30m         Normal    NodeAllocatableEnforced          node/machine-a                               Updated Node Allocatable limit across pods
+30m         Normal    NodeHasSufficientPID             node/machine-a                               Node machine-a status is now: NodeHasSufficientPID
+30m         Normal    NodeHasNoDiskPressure            node/machine-a                               Node machine-a status is now: NodeHasNoDiskPressure
+30m         Normal    NodeHasSufficientMemory          node/machine-a                               Node machine-a status is now: NodeHasSufficientMemory
+30m         Normal    Starting                         node/machine-a                               Starting kubelet.
+30m         Normal    NodeReady                        node/machine-a                               Node machine-a status is now: NodeReady
+30m         Normal    Synced                           node/machine-a                               Node synced successfully
+30m         Normal    RegisteredNode                   node/machine-a                               Node machine-a event: Registered Node machine-a in Controller
+30m         Normal    NodePasswordValidationComplete   node/machine-a                               Deferred node password secret validation complete
+6m23s       Normal    CertificateExpirationOK          node/machine-a                               Node and Certificate Authority certificates managed by k3s are OK
+6m21s       Normal    Starting                         node/machine-a                               Starting kubelet.
+6m21s       Warning   InvalidDiskCapacity              node/machine-a                               invalid capacity 0 on image filesystem
+6m21s       Normal    NodeAllocatableEnforced          node/machine-a                               Updated Node Allocatable limit across pods
+6m20s       Warning   Rebooted                         node/machine-a                               Node machine-a has been rebooted, boot id: 2f72cff8-acb2-4402-8da5-77f2d940a2f4
+6m18s       Normal    RegisteredNode                   node/machine-a                               Node machine-a event: Registered Node machine-a in Controller
+6m18s       Normal    NodePasswordValidationComplete   node/machine-a                               Deferred node password secret validation complete
+4m47s       Normal    NodeNotReady                     node/machine-a                               Node machine-a status is now: NodeNotReady
+4m42s       Normal    CertificateExpirationOK          node/machine-b                               Node and Certificate Authority certificates managed by k3s are OK
+4m40s       Normal    NodeReady                        node/machine-b                               Node machine-b status is now: NodeReady
+4m40s       Normal    Synced                           node/machine-b                               Node synced successfully
+4m40s       Normal    NodeAllocatableEnforced          node/machine-b                               Updated Node Allocatable limit across pods
+4m40s       Normal    NodeHasSufficientPID             node/machine-b                               Node machine-b status is now: NodeHasSufficientPID
+4m40s       Normal    NodeHasNoDiskPressure            node/machine-b                               Node machine-b status is now: NodeHasNoDiskPressure
+4m40s       Normal    NodeHasSufficientMemory          node/machine-b                               Node machine-b status is now: NodeHasSufficientMemory
+4m40s       Normal    Starting                         node/machine-b                               Starting kubelet.
+4m38s       Normal    NodeHasSufficientMemory          node/machine-a                               Node machine-a status is now: NodeHasSufficientMemory
+4m38s       Normal    NodeHasSufficientPID             node/machine-a                               Node machine-a status is now: NodeHasSufficientPID
+4m38s       Normal    NodeReady                        node/machine-a                               Node machine-a status is now: NodeReady
+4m38s       Normal    NodeHasNoDiskPressure            node/machine-a                               Node machine-a status is now: NodeHasNoDiskPressure
+4m37s       Normal    RegisteredNode                   node/machine-b                               Node machine-b event: Registered Node machine-b in Controller
+3m7s        Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-srrwd
+3m7s        Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-l6x65
+3m7s        Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-b5q9m
+3m7s        Normal    SuccessfulCreate                 replicaset/component-deployment-6f8df78b6f   Created pod: component-deployment-6f8df78b6f-n74hl
+3m7s        Normal    ScalingReplicaSet                deployment/component-deployment              Scaled up replica set component-deployment-6f8df78b6f from 0 to 4
+3m4s        Normal    Pulling                          pod/component-deployment-6f8df78b6f-srrwd    Pulling image "danielxp13/reliability-component:v1"
+3m4s        Normal    Pulling                          pod/component-deployment-6f8df78b6f-b5q9m    Pulling image "danielxp13/reliability-component:v1"
+3m1s        Normal    Pulling                          pod/component-deployment-6f8df78b6f-l6x65    Pulling image "danielxp13/reliability-component:v1"
+3m1s        Normal    Pulling                          pod/component-deployment-6f8df78b6f-n74hl    Pulling image "danielxp13/reliability-component:v1"
+47s         Normal    Pulled                           pod/component-deployment-6f8df78b6f-n74hl    Successfully pulled image "danielxp13/reliability-component:v1" in 2m14.589s (2m14.589s including waiting). Image size: 55372599 bytes.
+47s         Normal    Pulled                           pod/component-deployment-6f8df78b6f-l6x65    Successfully pulled image "danielxp13/reliability-component:v1" in 2m14.605s (2m14.605s including waiting). Image size: 55372599 bytes.
+46s         Normal    Created                          pod/component-deployment-6f8df78b6f-n74hl    Container created
+46s         Normal    Started                          pod/component-deployment-6f8df78b6f-n74hl    Container started
+46s         Normal    Created                          pod/component-deployment-6f8df78b6f-l6x65    Container created
+46s         Normal    Started                          pod/component-deployment-6f8df78b6f-l6x65    Container started
+32s         Normal    Pulled                           pod/component-deployment-6f8df78b6f-b5q9m    Successfully pulled image "danielxp13/reliability-component:v1" in 2m32.642s (2m32.642s including waiting). Image size: 55372599 bytes.
+32s         Normal    Pulled                           pod/component-deployment-6f8df78b6f-srrwd    Successfully pulled image "danielxp13/reliability-component:v1" in 2m32.438s (2m32.438s including waiting). Image size: 55372599 bytes.
+31s         Normal    Started                          pod/component-deployment-6f8df78b6f-b5q9m    Container started
+31s         Normal    Started                          pod/component-deployment-6f8df78b6f-srrwd    Container started
+31s         Normal    Created                          pod/component-deployment-6f8df78b6f-srrwd    Container created
+31s         Normal    Created                          pod/component-deployment-6f8df78b6f-b5q9m    Container created

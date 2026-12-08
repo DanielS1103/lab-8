@@ -1,0 +1,25 @@
+2026-12-08T01:12:58Z   Normal    dns-probe                               Pulled                           Successfully pulled image "busybox:1.36" in 5.086s (5.086s including waiting). Image size: 2217006 bytes.
+2026-12-08T01:12:58Z   Normal    dns-probe                               Created                          Container created
+2026-12-08T01:12:59Z   Normal    dns-probe                               Started                          Container started
+2026-12-08T01:13:02Z   Normal    dns-probe                               Pulled                           Container image "busybox:1.36" already present on machine and can be accessed by the pod
+2026-12-08T01:13:02Z   Normal    dns-probe                               Started                          Container started
+2026-12-08T01:13:02Z   Normal    dns-probe                               Created                          Container created
+2026-12-08T01:13:55Z   Normal    component-deployment-6f8df78b6f         SuccessfulCreate                 Created pod: component-deployment-6f8df78b6f-qjnm2
+2026-12-08T01:13:56Z   Normal    component-deployment-6f8df78b6f-b5q9m   Killing                          Stopping container component
+2026-12-08T01:13:57Z   Normal    component-deployment-6f8df78b6f-qjnm2   Pulled                           Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+2026-12-08T01:13:58Z   Normal    component-deployment-6f8df78b6f-qjnm2   Started                          Container started
+2026-12-08T01:13:58Z   Normal    component-deployment-6f8df78b6f-qjnm2   Created                          Container created
+2026-12-08T01:13:59Z   Warning   component-deployment-6f8df78b6f-b5q9m   Unhealthy                        Readiness probe failed: Get "http://10.42.0.9:8000/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-08T01:15:02Z   Normal    machine-b                               NodeNotReady                     Node machine-b status is now: NodeNotReady
+2026-12-08T01:15:03Z   Warning   component-deployment-6f8df78b6f-l6x65   NodeNotReady                     Node is not ready
+2026-12-08T01:15:03Z   Warning   component-deployment-6f8df78b6f-n74hl   NodeNotReady                     Node is not ready
+2026-12-08T01:20:03Z   Normal    component-deployment-6f8df78b6f-l6x65   TaintManagerEviction             Marking for deletion Pod default/component-deployment-6f8df78b6f-l6x65
+2026-12-08T01:20:03Z   Normal    component-deployment-6f8df78b6f         SuccessfulCreate                 Created pod: component-deployment-6f8df78b6f-r84hr
+2026-12-08T01:20:03Z   Normal    component-deployment-6f8df78b6f         SuccessfulCreate                 Created pod: component-deployment-6f8df78b6f-d8rpq
+2026-12-08T01:20:03Z   Normal    component-deployment-6f8df78b6f-n74hl   TaintManagerEviction             Marking for deletion Pod default/component-deployment-6f8df78b6f-n74hl
+2026-12-08T01:20:04Z   Normal    component-deployment-6f8df78b6f-r84hr   Pulled                           Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+2026-12-08T01:20:04Z   Normal    component-deployment-6f8df78b6f-d8rpq   Created                          Container created
+2026-12-08T01:20:04Z   Normal    component-deployment-6f8df78b6f-d8rpq   Pulled                           Container image "danielxp13/reliability-component:v1" already present on machine and can be accessed by the pod
+2026-12-08T01:20:04Z   Normal    component-deployment-6f8df78b6f-r84hr   Created                          Container created
+2026-12-08T01:20:05Z   Normal    component-deployment-6f8df78b6f-d8rpq   Started                          Container started
+2026-12-08T01:20:05Z   Normal    component-deployment-6f8df78b6f-r84hr   Started                          Container started

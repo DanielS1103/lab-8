@@ -23,8 +23,12 @@ fi
 echo "=== Laboratory 8 — k3s agent en ${NODE_NAME} (${NODE_IP}) ==="
 
 # Chequeo previo: el hostname debe ser unico (requisito de k3s).
-if [[ "$(hostname)" != "${NODE_NAME}" ]]; then
-  echo "ERROR: el hostname es '$(hostname)' y se esperaba '${NODE_NAME}'." >&2
+# Se compara el nombre CORTO: la instalacion desatendida de VirtualBox exige un
+# FQDN (machine-a.lab8.local), asi que 'hostname' puede devolver el nombre
+# completo y una comparacion literal fallaria aunque todo este bien.
+SHORT_HOSTNAME="$(hostname -s 2>/dev/null || hostname | cut -d. -f1)"
+if [[ "${SHORT_HOSTNAME}" != "${NODE_NAME}" ]]; then
+  echo "ERROR: el hostname corto es '${SHORT_HOSTNAME}' y se esperaba '${NODE_NAME}'." >&2
   echo "Ejecuta primero 12-prepare-clone.sh." >&2
   exit 1
 fi

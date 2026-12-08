@@ -1,0 +1,11 @@
+$ curl http://192.168.56.10:30080   (desde el host Windows, via NodePort)
+
+{"message":"Hello from the cluster!","host":"component-deployment-6f8df78b6f-b5q9m","node":"machine-a"}
+{"message":"Hello from the cluster!","host":"component-deployment-6f8df78b6f-b5q9m","node":"machine-a"}
+{"message":"Hello from the cluster!","host":"component-deployment-6f8df78b6f-srrwd","node":"machine-a"}
+
+$ curl http://192.168.56.11:30080   (el MISMO Service respondiendo por el otro nodo)
+
+{"message":"Hello from the cluster!","host":"component-deployment-6f8df78b6f-b5q9m","node":"machine-a"}
+{"message":"Hello from the cluster!","host":"component-deployment-6f8df78b6f-b5q9m","node":"machine-a"}
+{"message":"Hello from the cluster!","host":"component-deployment-6f8df78b6f-b5q9m","node":"machine-a"}
