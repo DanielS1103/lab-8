@@ -28,3 +28,6 @@ Thumbs.db
 # Imagen exportada (via sin registro): ~230 MB, no va al repositorio
 dist/
 *.tar
+
+# Intermedios de la generacion del PDF (el PDF final si va al repositorio)
+build/

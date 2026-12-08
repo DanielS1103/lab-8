@@ -1369,10 +1369,15 @@ lab 8/
 │   ├── get-kubeconfig.ps1             operar el clúster desde Windows
 │   ├── copy-scripts.ps1               despliega los .sh por SSH
 │   ├── validate-manifests.py         consistencia Deployment <-> Service
+│   ├── make-pdf.py                   genera el PDF del entregable desde este README
 │   ├── loadtest.sh                    §7.1 — evidencia del balanceo
 │   ├── availability-monitor.sh        §8 — continuidad durante el fallo
 │   └── collect-evidence.sh            §10.2 — captura de evidencia
-└── docs/evidence/                     salidas capturadas
+├── docs/evidence/                     salidas capturadas
+│   ├── 20261208-011249Z-fase1-lan/    estado inicial y experimentos de fallo
+│   ├── 20261208-013711Z-fase1-final/  estado tras los fallos
+│   └── 20261208-182114Z-fase2-hibrido/ cluster con el nodo en la nube
+└── Laboratorio8-Reliability-DanielAcosta.pdf   este informe, para entregar
 ```
 
 ---
