@@ -39,11 +39,87 @@ def grab(m):
 src = re.sub(r'```mermaid\n(.*?)\n```', grab, src, flags=re.S)
 
 # ---- 2. Markdown -> HTML -----------------------------------------------------
+# Los titulos necesitan un id para que las referencias internas del README
+# ([..](#paso-7--...)) funcionen dentro del PDF. La extension 'toc' los genera,
+# pero su slugify no coincide con el de GitHub, donde tambien se lee el README.
+# Con este slugify los dos destinos usan exactamente el mismo identificador.
+import unicodedata
+
+
+def gh_slug(value, separator):
+    s = re.sub(r'[`*_~\[\]()]', '', value.strip().lower())
+    keep = []
+    for ch in s:
+        if ch in ' -_' or unicodedata.category(ch)[0] in ('L', 'N'):
+            keep.append(ch)
+    return ''.join(keep).replace(' ', separator)
+
+
 html = markdown.markdown(
     src,
     extensions=['tables', 'fenced_code', 'attr_list', 'md_in_html',
-                'pymdownx.tilde', 'sane_lists'],
+                'pymdownx.tilde', 'sane_lists', 'toc'],
+    extension_configs={'toc': {'slugify': gh_slug, 'separator': '-'}},
     output_format='html5')
+
+# ---- 2 bis. Incrustar las imagenes ------------------------------------------
+# Dos tratamientos distintos, y los dos hacen falta:
+#
+#   .svg          -> se incrusta el XML en linea. Un <img src="...svg"> se
+#                    rasteriza al imprimir; en linea sigue siendo vector y se
+#                    puede ampliar en el PDF sin perder definicion.
+#   .png / .jpeg  -> se incrusta en base64. Chrome imprime el HTML desde %TEMP%
+#                    (porque "D:\lab 8" lleva un espacio y Chrome parte el
+#                    argumento), asi que cualquier src relativo quedaria sin
+#                    resolver y la captura saldria en blanco. base64 quita la
+#                    ruta de en medio.
+#
+# Si el fichero no existe NO se rompe el build: se emite una caja roja con el
+# nombre que falta, para que el PDF siga compilando y el hueco se vea de lejos.
+import base64
+
+MIME = {'.png': 'image/png', '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg', '.gif': 'image/gif'}
+stats = {'svg': 0, 'raster': 0, 'falta': []}
+
+
+def _attr(tag, name):
+    mm = re.search(name + r'="([^"]*)"', tag)
+    return mm.group(1) if mm else ''
+
+
+def embed_image(m):
+    tag = m.group(0)
+    alt, rel = _attr(tag, 'alt'), _attr(tag, 'src')
+    cap = '<figcaption>%s</figcaption>' % alt if alt else ''
+    ext = os.path.splitext(rel)[1].lower()
+    if not os.path.exists(rel):
+        stats['falta'].append(rel)
+        return ('<figure class="captura"><div class="hueco">'
+                'Imagen pendiente<br>%s</div>%s</figure>' % (rel, cap))
+    if ext == '.svg':
+        svg = io.open(rel, encoding='utf-8').read()
+        svg = re.sub(r'<\?xml[^>]*\?>', '', svg).strip()
+        svg = re.sub(r'(<svg\b[^>]*?)\s+width="[^"]*"', r'\g<1>', svg, count=1)
+        svg = re.sub(r'(<svg\b[^>]*?)\s+height="[^"]*"', r'\g<1>', svg, count=1)
+        stats['svg'] += 1
+        return '<div class="figura">%s</div>' % svg
+    data = base64.b64encode(io.open(rel, 'rb').read()).decode('ascii')
+    stats['raster'] += 1
+    return ('<figure class="captura"><img src="data:%s;base64,%s" alt="%s">%s'
+            '</figure>' % (MIME.get(ext, 'image/png'), data,
+                           alt.replace('"', '&quot;'), cap))
+
+
+# Primero se desenvuelve el <p> que Markdown pone alrededor de una imagen sola:
+# una <figure> dentro de un <p> es HTML invalido y Chrome la expulsa del parrafo,
+# lo que rompe el 'break-inside: avoid' y separa la imagen de su pie.
+html = re.sub(r'<p>\s*(<img\b[^>]*?/?>)\s*</p>', r'\g<1>', html)
+html = re.sub(r'<img\b[^>]*?/?>', embed_image, html)
+print('SVG vectoriales : %d' % stats['svg'])
+print('pantallazos     : %d' % stats['raster'])
+print('pendientes      : %d  %s' % (len(stats['falta']),
+                                    ', '.join(stats['falta'])))
 
 # ---- 3. Reinyectar los diagramas --------------------------------------------
 for i, d in enumerate(diagrams):
@@ -99,6 +175,17 @@ tr:nth-child(even) td { background: #fafafb; }
 .mermaid-wrap { break-inside: avoid; text-align: center; margin: 0 0 4.5mm 0;
                 padding: 2mm 0; }
 .mermaid svg { max-width: 100%; height: auto; }
+.figura { break-inside: avoid; text-align: center;
+          margin: 0 0 4mm 0; }
+.figura svg { width: 100%; height: auto; max-height: 232mm; }
+figure { margin: 0 0 4.5mm 0; break-inside: avoid; text-align: center; }
+.captura img { max-width: 100%; max-height: 112mm; height: auto;
+               border: 0.5pt solid #bfbfbf; border-radius: 2pt; }
+.captura figcaption { font-size: 7.8pt; color: #555; margin-top: 1.3mm;
+                      text-align: center; font-style: italic;
+                      line-height: 1.3; }
+.hueco { border: 1.2pt dashed #c0392b; color: #c0392b; padding: 12mm 4mm;
+         font-size: 9pt; border-radius: 2pt; font-weight: 600; }
 """
 
 doc = u"""<!DOCTYPE html>
