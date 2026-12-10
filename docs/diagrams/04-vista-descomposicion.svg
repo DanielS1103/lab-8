@@ -10,21 +10,21 @@
 <path d="M 286.0 350.0 L 178.0 454.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 178.0 546.0 L 124.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="124.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="124.0" y="720.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="124.0" dy="0.0">spec.replicas</tspan></text>
+<text x="124.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="124.0" dy="0.0">número</tspan><tspan x="124.0" dy="9.4">deseado</tspan></text>
 <path d="M 178.0 546.0 L 232.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="232.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="232.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="232.0" dy="0.0">selector</tspan><tspan x="232.0" dy="9.4">matchLabels</tspan></text>
+<text x="232.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="232.0" dy="0.0">selector de</tspan><tspan x="232.0" dy="9.4">réplicas</tspan></text>
 <circle cx="178.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="178.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="178.0" dy="0.0">Deployment</tspan><tspan x="178.0" dy="10.4">replicas = 4</tspan></text>
+<text x="178.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="178.0" dy="0.0">Declaración</tspan><tspan x="178.0" dy="10.4">de 4 réplicas</tspan></text>
 <path d="M 286.0 350.0 L 394.0 454.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 394.0 546.0 L 340.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="340.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
 <text x="340.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="340.0" dy="0.0">reconciliación</tspan><tspan x="340.0" dy="9.4">continua</tspan></text>
 <path d="M 394.0 546.0 L 448.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="448.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="448.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="448.0" dy="0.0">§7.3 — vuelve</tspan><tspan x="448.0" dy="9.4">a 4/4</tspan></text>
+<text x="448.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="448.0" dy="0.0">Paso 8 —</tspan><tspan x="448.0" dy="9.4">vuelve a 4/4</tspan></text>
 <circle cx="394.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="394.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="394.0" dy="0.0">ReplicaSet</tspan><tspan x="394.0" dy="10.4">controller</tspan></text>
+<text x="394.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="394.0" dy="0.0">Controlador</tspan><tspan x="394.0" dy="10.4">de réplicas</tspan></text>
 <circle cx="286.0" cy="300.0" r="50.0" fill="#55708C" stroke="#4A4A4A" stroke-width="1.3"/>
 <text x="286.0" y="300.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.0" fill="#FFFFFF" text-anchor="middle" font-weight="600"><tspan x="286.0" dy="0.0">Replication</tspan></text>
 <path d="M 1096.0 168.0 L 826.0 250.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
@@ -34,27 +34,27 @@
 <text x="556.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="556.0" dy="0.0">sin arranque</tspan><tspan x="556.0" dy="9.4">en frío</tspan></text>
 <path d="M 610.0 546.0 L 664.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="664.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="664.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="664.0" dy="0.0">§7.2 — 356/356</tspan><tspan x="664.0" dy="9.4">100 %</tspan></text>
+<text x="664.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="664.0" dy="0.0">Paso 11 —</tspan><tspan x="664.0" dy="9.4">99.70 %</tspan></text>
 <circle cx="610.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
 <text x="610.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="610.0" dy="0.0">Réplicas</tspan><tspan x="610.0" dy="10.4">calientes</tspan></text>
 <path d="M 826.0 350.0 L 826.0 454.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 826.0 546.0 L 772.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="772.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="772.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="772.0" dy="0.0">podAntiAffinity</tspan><tspan x="772.0" dy="9.4">preferred</tspan></text>
+<text x="772.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="772.0" dy="0.0">preferencia de</tspan><tspan x="772.0" dy="9.4">separación</tspan></text>
 <path d="M 826.0 546.0 L 880.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="880.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="880.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="880.0" dy="0.0">topologySpread</tspan><tspan x="880.0" dy="9.4">maxSkew = 1</tspan></text>
+<text x="880.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="880.0" dy="0.0">límite de</tspan><tspan x="880.0" dy="9.4">desequilibrio</tspan></text>
 <circle cx="826.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
 <text x="826.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="826.0" dy="0.0">Reparto entre</tspan><tspan x="826.0" dy="10.4">nodos</tspan></text>
 <path d="M 826.0 350.0 L 1042.0 454.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 1042.0 546.0 L 988.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="988.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="988.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="988.0" dy="0.0">taint</tspan><tspan x="988.0" dy="9.4">unreachable</tspan></text>
+<text x="988.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="988.0" dy="0.0">marca de nodo</tspan><tspan x="988.0" dy="9.4">inalcanzable</tspan></text>
 <path d="M 1042.0 546.0 L 1096.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="1096.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1096.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1096.0" dy="0.0">toleration</tspan><tspan x="1096.0" dy="9.4">Seconds 300→20</tspan></text>
+<text x="1096.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1096.0" dy="0.0">espera</tspan><tspan x="1096.0" dy="9.4">300 → 20 s</tspan></text>
 <circle cx="1042.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1042.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1042.0" dy="0.0">Desalojo y</tspan><tspan x="1042.0" dy="10.4">reprogramación</tspan></text>
+<text x="1042.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1042.0" dy="0.0">Reubicación</tspan><tspan x="1042.0" dy="10.4">tras un fallo</tspan></text>
 <circle cx="826.0" cy="300.0" r="50.0" fill="#55708C" stroke="#4A4A4A" stroke-width="1.3"/>
 <text x="826.0" y="300.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.0" fill="#FFFFFF" text-anchor="middle" font-weight="600"><tspan x="826.0" dy="0.0">Hot Spare</tspan></text>
 <path d="M 1096.0 168.0 L 1366.0 250.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
@@ -64,48 +64,48 @@
 <text x="1204.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1204.0" dy="0.0">registro del</tspan><tspan x="1204.0" dy="9.4">nombre</tspan></text>
 <path d="M 1258.0 546.0 L 1312.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="1312.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1312.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1312.0" dy="0.0">§7.4 — nslookup</tspan><tspan x="1312.0" dy="9.4">resuelve</tspan></text>
+<text x="1312.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1312.0" dy="0.0">Paso 6 —</tspan><tspan x="1312.0" dy="9.4">resuelve</tspan></text>
 <circle cx="1258.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1258.0" y="500.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1258.0" dy="0.0">CoreDNS</tspan></text>
+<text x="1258.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1258.0" dy="0.0">Servidor de</tspan><tspan x="1258.0" dy="10.4">nombres</tspan></text>
 <path d="M 1366.0 350.0 L 1474.0 454.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 1474.0 546.0 L 1420.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="1420.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1420.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1420.0" dy="0.0">IP virtual</tspan><tspan x="1420.0" dy="9.4">estable</tspan></text>
+<text x="1420.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1420.0" dy="0.0">dirección</tspan><tspan x="1420.0" dy="9.4">estable</tspan></text>
 <path d="M 1474.0 546.0 L 1528.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="1528.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1528.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1528.0" dy="0.0">NodePort</tspan><tspan x="1528.0" dy="9.4">30080</tspan></text>
+<text x="1528.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1528.0" dy="0.0">puerta en</tspan><tspan x="1528.0" dy="9.4">cada nodo</tspan></text>
 <circle cx="1474.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1474.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1474.0" dy="0.0">Service</tspan><tspan x="1474.0" dy="10.4">ClusterIP</tspan></text>
+<text x="1474.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1474.0" dy="0.0">Punto de</tspan><tspan x="1474.0" dy="10.4">acceso</tspan></text>
 <circle cx="1366.0" cy="300.0" r="50.0" fill="#55708C" stroke="#4A4A4A" stroke-width="1.3"/>
 <text x="1366.0" y="294.2" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.0" fill="#FFFFFF" text-anchor="middle" font-weight="600"><tspan x="1366.0" dy="0.0">Service</tspan><tspan x="1366.0" dy="11.6">Discovery</tspan></text>
 <path d="M 1096.0 168.0 L 1906.0 250.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 1906.0 350.0 L 1690.0 454.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 1690.0 546.0 L 1636.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="1636.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1636.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1636.0" dy="0.0">statistic mode</tspan><tspan x="1636.0" dy="9.4">random</tspan></text>
+<text x="1636.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1636.0" dy="0.0">selección</tspan><tspan x="1636.0" dy="9.4">aleatoria</tspan></text>
 <path d="M 1690.0 546.0 L 1744.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="1744.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1744.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1744.0" dy="0.0">§7.1 — 200</tspan><tspan x="1744.0" dy="9.4">peticiones</tspan></text>
+<text x="1744.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1744.0" dy="0.0">Paso 7 — 200</tspan><tspan x="1744.0" dy="9.4">peticiones</tspan></text>
 <circle cx="1690.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1690.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1690.0" dy="0.0">kube-proxy</tspan><tspan x="1690.0" dy="10.4">iptables</tspan></text>
+<text x="1690.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1690.0" dy="0.0">Balanceador</tspan><tspan x="1690.0" dy="10.4">de carga</tspan></text>
 <path d="M 1906.0 350.0 L 1906.0 454.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 1906.0 546.0 L 1852.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="1852.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1852.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1852.0" dy="0.0">pool de pods</tspan><tspan x="1852.0" dy="9.4">Ready</tspan></text>
+<text x="1852.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1852.0" dy="0.0">solo réplicas</tspan><tspan x="1852.0" dy="9.4">sanas</tspan></text>
 <path d="M 1906.0 546.0 L 1960.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="1960.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1960.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1960.0" dy="0.0">§7.6 — incluye</tspan><tspan x="1960.0" dy="9.4">cloud-azure</tspan></text>
+<text x="1960.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1960.0" dy="0.0">Paso 18 —</tspan><tspan x="1960.0" dy="9.4">nodo remoto</tspan></text>
 <circle cx="1906.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="1906.0" y="500.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1906.0" dy="0.0">EndpointSlice</tspan></text>
+<text x="1906.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="1906.0" dy="0.0">Registro de</tspan><tspan x="1906.0" dy="10.4">réplicas</tspan></text>
 <path d="M 1906.0 350.0 L 2122.0 454.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <path d="M 2122.0 546.0 L 2068.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="2068.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="2068.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="2068.0" dy="0.0">GET /healthz</tspan><tspan x="2068.0" dy="9.4">cada 5 s</tspan></text>
+<text x="2068.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="2068.0" dy="0.0">cada 5</tspan><tspan x="2068.0" dy="9.4">segundos</tspan></text>
 <path d="M 2122.0 546.0 L 2176.0 676.0" stroke="#9A9A9A" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
 <circle cx="2176.0" cy="720.0" r="44.0" fill="#FFFFFF" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="2176.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="2176.0" dy="0.0">saca el pod</tspan><tspan x="2176.0" dy="9.4">del pool</tspan></text>
+<text x="2176.0" y="715.3" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="7.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="2176.0" dy="0.0">retira del</tspan><tspan x="2176.0" dy="9.4">reparto</tspan></text>
 <circle cx="2122.0" cy="500.0" r="46.0" fill="#F3C99A" stroke="#4A4A4A" stroke-width="1.3"/>
-<text x="2122.0" y="500.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="2122.0" dy="0.0">readinessProbe</tspan></text>
+<text x="2122.0" y="494.8" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="8.8" fill="#2B2B2B" text-anchor="middle" font-weight="600"><tspan x="2122.0" dy="0.0">Comprobación</tspan><tspan x="2122.0" dy="10.4">de salud</tspan></text>
 <circle cx="1906.0" cy="300.0" r="50.0" fill="#55708C" stroke="#4A4A4A" stroke-width="1.3"/>
 <text x="1906.0" y="294.2" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.0" fill="#FFFFFF" text-anchor="middle" font-weight="600"><tspan x="1906.0" dy="0.0">Internal Load</tspan><tspan x="1906.0" dy="11.6">Balancing</tspan></text>
 <circle cx="1096.0" cy="112.0" r="56.0" fill="#1565C0" stroke="#4A4A4A" stroke-width="1.3"/>

@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import Svg, KINDS, legend
 
 W, H = 1700, 1105
-s = Svg(W, H, "Vista de Capas — relación allowed-to-use entre los niveles del clúster")
+s = Svg(W, H, "Vista de Capas")
 
 G = "#444444"
 X0, TW = 60, 1200
@@ -47,45 +47,44 @@ def au(x1, y1, x2, y2, label="allowed-to-use", lsize=9.2, mid=None):
 T1 = 74
 tier(T1, 118, "Client Tier")
 c1 = tiercomp(110, T1 + 26, 300, "Cliente externo",
-              ["bash loadtest.sh · curl"], "pres")
-c2 = tiercomp(500, T1 + 26, 300, "Cliente interno al clúster",
-              ["cualquier pod del clúster"], "pres")
-c3 = tiercomp(890, T1 + 26, 300, "kubectl",
+              ["peticiones desde fuera"], "pres")
+c2 = tiercomp(500, T1 + 26, 300, "Cliente interno",
+              ["peticiones desde dentro"], "pres")
+c3 = tiercomp(890, T1 + 26, 300, "Consola de administración",
               ["operación y observación"], "pres")
 
 T2 = 254
 tier(T2, 148, "Service Discovery & Load Balancing Tier")
-d1 = tiercomp(96, T2 + 26, 262, "CoreDNS", ["resolución de nombres",
-                                            "svc.cluster.local → ClusterIP"], "logic")
-d2 = tiercomp(394, T2 + 26, 262, "Service", ["IP virtual estable",
-                                             "NodePort 30080 → 8000"], "orch")
-d3 = tiercomp(692, T2 + 26, 262, "kube-proxy", ["reglas iptables por nodo",
-                                                "selección aleatoria"], "rprox")
-d4 = tiercomp(990, T2 + 26, 262, "EndpointSlice", ["pool de destinos",
-                                                   "filtrado por Ready"], "logic")
+d1 = tiercomp(96, T2 + 26, 262, "Servidor de nombres", ["resolución de nombres",
+                                                        "nombre → dirección"], "logic")
+d2 = tiercomp(394, T2 + 26, 262, "Punto de acceso", ["dirección estable",
+                                                     "entrada por cualquier nodo"], "orch")
+d3 = tiercomp(692, T2 + 26, 262, "Balanceador de carga", ["reparto en cada nodo",
+                                                          "selección aleatoria"], "rprox")
+d4 = tiercomp(990, T2 + 26, 262, "Registro de réplicas", ["destinos disponibles",
+                                                          "filtrado por salud"], "logic")
 
 T3 = 464
 tier(T3, 122, "Workload Tier")
-for i, (nm, nd) in enumerate([("réplica 1", "machine-a"), ("réplica 2", "machine-a"),
-                              ("réplica 3", "machine-b"), ("réplica 4", "cloud-azure")]):
-    tiercomp(96 + i * 298, T3 + 26, 262, "pod reliability-component",
-             ["%s  ·  %s" % (nm, nd)], "logic", hsize=9.6)
+for i in range(4):
+    tiercomp(96 + i * 298, T3 + 26, 262, "Réplica del componente",
+             ["réplica %d de 4" % (i + 1)], "logic", hsize=9.6)
 
 T4 = 648
 tier(T4, 122, "Node Agent Tier")
-tiercomp(150, T4 + 26, 300, "kubelet", ["sondas y ciclo de vida del pod"], "logic")
-tiercomp(540, T4 + 26, 300, "containerd", ["runtime de contenedores"], "logic")
-tiercomp(930, T4 + 26, 300, "tailscaled", ["plano de datos cifrado (VPN)"], "orch")
+tiercomp(150, T4 + 26, 300, "Agente local", ["salud y ciclo de vida"], "logic")
+tiercomp(540, T4 + 26, 300, "Motor de contenedores", ["ejecuta las réplicas"], "logic")
+tiercomp(930, T4 + 26, 300, "Agente de VPN", ["túnel cifrado entre nodos"], "orch")
 
 T5 = 832
 tier(T5, 122, "Control Plane Tier")
-tiercomp(150, T5 + 26, 300, "kube-apiserver", ["única puerta al estado"], "orch")
-tiercomp(540, T5 + 26, 300, "controller-manager", ["ReplicaSet · endpoints · node"], "logic")
-tiercomp(930, T5 + 26, 300, "scheduler", ["asignación pod → nodo"], "logic")
+tiercomp(150, T5 + 26, 300, "Servidor de control", ["única puerta al estado"], "orch")
+tiercomp(540, T5 + 26, 300, "Controladores", ["réplicas · disponibilidad · nodos"], "logic")
+tiercomp(930, T5 + 26, 300, "Planificador", ["asigna réplica → nodo"], "logic")
 
 T6 = 1012
 tier(T6, 74, "State Tier")
-s.db(590, T6 + 12, 180, 56, "datastore SQLite", "dbrel", size=9.6)
+s.db(590, T6 + 12, 180, 56, "Almacén de estado", "dbrel", size=9.6)
 
 # ============================ allowed-to-use =================================
 au(260, T1 + 112, 227, T2)
@@ -100,11 +99,11 @@ au(690, T3 + 116, 690, T4, "")
 au(300, T4 + 116, 300, T5, "allowed-to-use")
 au(690, T4 + 116, 690, T5, "")
 au(1080, T4 + 116, 1080, T5, "")
-au(300, T5 + 116, 620, T6, "allowed-to-use\n(solo el apiserver)")
+au(300, T5 + 116, 620, T6, "allowed-to-use\n(solo el servidor de control)")
 
-# salto de capa: kube-proxy y CoreDNS observan el apiserver
+# salto de capa: el servidor de nombres y el balanceador consultan el control
 s.arrow([(1270, T2 + 90), (1330, T2 + 90), (1330, T5 + 60), (1260, T5 + 60)],
-        "allowed-to-use  (salto de capa)\nCoreDNS y kube-proxy observan el apiserver\npara enterarse de Services y EndpointSlices",
+        "allowed-to-use  (salto de capa)\nel servidor de nombres y el balanceador consultan\nal servidor de control para conocer los cambios",
         dash="6,4", color="#B03030", sw=1.3, lsize=9.2, lpos=0.5, lcolor="#8C1F1F")
 
 # ------------------------------ convenciones ---------------------------------
@@ -118,25 +117,6 @@ lh = legend(s, LX, LY, 348, [
     ("line:6,4:#444444", "allowed-to-use"),
     ("line:6,4:#B03030", "allowed-to-use con salto de capa"),
 ])
-
-s.text(LX + 174, LY + lh + 150,
-       "Qué restringe esta vista\n\n"
-       "Las capas están ordenadas por quién puede usar\n"
-       "a quién, no por dónde se ejecuta cada cosa: los\n"
-       "seis niveles conviven en las mismas tres máquinas.\n\n"
-       "La restricción que de verdad sostiene la fiabilidad\n"
-       "es la última: el State Tier tiene un único vecino.\n"
-       "Ni los controladores, ni el scheduler, ni el kubelet\n"
-       "tocan el datastore; todos pasan por el apiserver,\n"
-       "que es quien valida, versiona y notifica cada\n"
-       "cambio. Por eso el estado del clúster no puede\n"
-       "quedar inconsistente aunque caiga un nodo entero\n"
-       "en mitad de una escritura.\n\n"
-       "El Workload Tier, en cambio, no puede usar nada\n"
-       "de lo que tiene debajo: un pod no sabe que existe\n"
-       "un apiserver. Esa ignorancia es lo que permite\n"
-       "reemplazarlo sin coordinación.",
-       size=10, fill="#333", lh=13.5)
 
 out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "docs", "diagrams", "03-vista-capas.svg")

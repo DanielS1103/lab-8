@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import Svg, legend
 
 W, H = 1700, 1035
-s = Svg(W, H, "Vista de Despliegue — clúster k3s híbrido (Fase 1 + Fase 2)")
+s = Svg(W, H, "Vista de Despliegue")
 
 GREY = "#555555"
 
@@ -36,7 +36,7 @@ s.frame(44, 78, 1248, 118, "node 0 — Equipo del estudiante (operación del cl�
 s.rect(62, 108, 268, 62, "#FFFDF2", "#C9C4A8", 1, rx=3)
 s.text(196, 139, "RAM: 16 GB  ·  CPU: x86-64\nOS: Windows 11\nDISK: SSD NVMe", size=10, fill="#4A4636")
 k = (392, 116, 160, 46)
-s.comp(k[0], k[1], k[2], k[3], "kubectl v1.36.1", "pres")
+s.comp(k[0], k[1], k[2], k[3], "Consola de\nadministración", "pres", size=10)
 deployed(s, 700, 106, 300, 70, "env · PowerShell 5.1", "container", [], [])
 s.arrow([(k[0] + k[2], k[1] + k[3] / 2.0), (700, 106 + 35)], "Deployed-in",
         dash="2,3", color=GREY, sw=1.1, lsize=9)
@@ -59,8 +59,9 @@ s.text(213, n1y + 67, "RAM: 2.5 GB · CPU: 2 vCPU x86-64\nOS: Ubuntu 24.04.5 LTS
 cw_, ch_ = 146, 42
 row = n1y + 34
 xs = [372, 532, 692, 852, 1012]
-labels = [("kube-apiserver", "orch"), ("scheduler", "logic"), ("controller-manager", "logic"),
-          ("kubelet", "logic"), ("kube-proxy\n(iptables)", "rprox")]
+labels = [("Servidor de\ncontrol", "orch"), ("Planificador", "logic"),
+          ("Controladores", "logic"), ("Agente local", "logic"),
+          ("Balanceador\nde carga", "rprox")]
 comps = []
 for x, (lb, kd) in zip(xs, labels):
     s.comp(x, row, cw_, ch_, lb, kd, size=10)
@@ -68,24 +69,24 @@ for x, (lb, kd) in zip(xs, labels):
 deployed(s, 560, n1y + 128, 500, 74,
          "env · k3s v1.37.3+k3s1  ·  binario único Go  ·  systemd", "container",
          comps, [":6443", "", "", ":10250", ""])
-s.db(96, n1y + 128, 150, 74, "datastore\nSQLite", "dbrel", size=9.6)
+s.db(96, n1y + 128, 150, 74, "Almacén\nde estado", "dbrel", size=9.6)
 s.arrow([(246, n1y + 165), (560, n1y + 165)], "Deployed-in\n/var/lib/rancher/k3s",
         dash="2,3", color=GREY, sw=1.1, lsize=9)
 
 ts = (96, n1y + 232, 146, 42)
-s.comp(ts[0], ts[1], ts[2], ts[3], "tailscaled", "orch", size=10)
+s.comp(ts[0], ts[1], ts[2], ts[3], "Agente de VPN", "orch", size=10)
 deployed(s, 300, n1y + 222, 232, 62, "env · Tailscale · systemd", "container", [], [])
 s.arrow([(ts[0] + ts[2], ts[1] + 21), (300, n1y + 253)], ":41641",
         dash="2,3", color=GREY, sw=1.1, lsize=9)
 
 p1 = (588, n1y + 232, 170, 42)
 p2 = (772, n1y + 232, 170, 42)
-s.comp(p1[0], p1[1], p1[2], p1[3], "pod reliability-\ncomponent  réplica 1", "logic", size=9.6)
-s.comp(p2[0], p2[1], p2[2], p2[3], "pod reliability-\ncomponent  réplica 2", "logic", size=9.6)
+s.comp(p1[0], p1[1], p1[2], p1[3], "Réplica del\ncomponente  1", "logic", size=9.6)
+s.comp(p2[0], p2[1], p2[2], p2[3], "Réplica del\ncomponente  2", "logic", size=9.6)
 deployed(s, 600, n1y + 312, 340, 62, "env · python:3.11-slim · uvicorn + FastAPI",
          "container · containerd 2.3.7", [p1, p2], [":8000", ":8000"])
 cd = (990, n1y + 232, 146, 42)
-s.comp(cd[0], cd[1], cd[2], cd[3], "CoreDNS", "logic", size=10)
+s.comp(cd[0], cd[1], cd[2], cd[3], "Servidor de\nnombres", "logic", size=10)
 deployed(s, 972, n1y + 312, 182, 62, "env · coredns", "container · containerd", [cd], [":53"])
 
 # --------------------- nodos 2 y 3 (worker, misma plantilla) -----------------
@@ -96,16 +97,16 @@ def worker(x0, y0, w0, title, spec, k3s_env, py_env, replica):
     s.text(x0 + 152, y0 + 67, spec, size=9.6, fill="#4A4636", lh=11)
     a1 = (x0 + 320, y0 + 30, 118, 36)
     a2 = (x0 + 446, y0 + 30, 118, 36)
-    s.comp(a1[0], a1[1], a1[2], a1[3], "kubelet", "logic", size=9.6)
-    s.comp(a2[0], a2[1], a2[2], a2[3], "kube-proxy", "rprox", size=9.6)
+    s.comp(a1[0], a1[1], a1[2], a1[3], "Agente local", "logic", size=9.3)
+    s.comp(a2[0], a2[1], a2[2], a2[3], "Balanceador\nde carga", "rprox", size=9.0)
     deployed(s, x0 + 330, y0 + 92, 232, 46, k3s_env, "container", [a1, a2], [":10250", ""], env_pad=9)
     t = (x0 + 18, y0 + 122, 118, 36)
-    s.comp(t[0], t[1], t[2], t[3], "tailscaled", "orch", size=9.6)
+    s.comp(t[0], t[1], t[2], t[3], "Agente de VPN", "orch", size=9.0)
     deployed(s, x0 + 152, y0 + 118, 164, 46, "env · Tailscale · systemd", "container", [], [], env_pad=9)
     s.arrow([(t[0] + t[2], t[1] + 18), (x0 + 152, y0 + 141)], ":41641",
             dash="2,3", color=GREY, sw=1.1, lsize=9)
     q = (x0 + 350, y0 + 180, 190, 40)
-    s.comp(q[0], q[1], q[2], q[3], "pod reliability-\ncomponent  réplica %d" % replica, "logic", size=9.3)
+    s.comp(q[0], q[1], q[2], q[3], "Réplica del\ncomponente  %d" % replica, "logic", size=9.3)
     deployed(s, x0 + 330, y0 + 236, 240, 48, py_env, "container · containerd", [q], [":8000"], env_pad=9)
     return t
 
@@ -125,7 +126,7 @@ t3 = worker(678, n2y, 592, "node 3 — cloud-azure  ·  worker remoto",
 s.arrow([(472, 162), (472, 228), (445, 228), (445, n1y + 34)],
         "HTTPS :6443", color="#111", sw=1.7, lsize=10, lpos=0.13)
 
-# Bus de la VPN: una linea horizontal y tres bajantes a cada tailscaled
+# Bus de la VPN: una linea horizontal y tres bajantes a cada agente de VPN
 BUS = n2y + 306
 s.arrow([(96, n1y + 253), (55, n1y + 253), (55, BUS)], "", color="#7B3FA0", sw=1.5, dash="7,4", head=False)
 s.arrow([(143, n2y + 158), (143, BUS)], "", color="#7B3FA0", sw=1.5, dash="7,4", head=False)
@@ -149,18 +150,6 @@ legend(s, 1346, 78, 334, [
     ("line:7,4:#7B3FA0",      "VPN WireGuard (tailnet)"),
     ("line:2,3:#555555",      "Deployed-in"),
 ])
-
-s.text(1513, 470,
-       "Nota · k3s empaqueta apiserver, scheduler,\n"
-       "controller-manager, kubelet y kube-proxy en\n"
-       "un único binario Go: los cinco componentes\n"
-       "comparten entorno de ejecución.",
-       size=10, fill="#444", lh=13)
-s.text(1513, 560,
-       "Nota · el datastore es SQLite embebido, no\n"
-       "etcd: k3s lo usa por defecto en clústeres\n"
-       "de un solo servidor.",
-       size=10, fill="#444", lh=13)
 
 out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "docs", "diagrams", "01-vista-despliegue.svg")

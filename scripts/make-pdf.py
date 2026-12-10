@@ -25,9 +25,18 @@ import io, os, re, sys, markdown
 #       --user-data-dir=$env:TEMP\cpdf --print-to-pdf=$tmp `
 #       "file:///D:/lab%208/build/entregable.html"
 #   Move-Item $tmp "Laboratorio8-Reliability-DanielAcosta.pdf" -Force
-SRC = 'README.md'
-OUT = 'build/entregable.html'
-os.makedirs('build', exist_ok=True)
+# Uso:  python scripts/make-pdf.py [fuente.md] [salida.html] [--sin-pie]
+#   --sin-pie : no dibuja el pie de figura bajo las capturas (el documento ya
+#               lleva su propio parrafo debajo de cada una).
+_ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+_FLAGS = set(a for a in sys.argv[1:] if a.startswith('--'))
+SIN_PIE = '--sin-pie' in _FLAGS
+SRC = _ARGS[0] if _ARGS else 'README.md'
+OUT = _ARGS[1] if len(_ARGS) > 1 else 'build/entregable.html'
+# Las rutas de las imagenes se resuelven respecto al markdown, no al cwd.
+BASE = os.path.dirname(os.path.abspath(SRC))
+os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
+print('fuente: %s' % SRC)
 
 src = io.open(SRC, encoding='utf-8').read()
 
@@ -91,20 +100,21 @@ def _attr(tag, name):
 def embed_image(m):
     tag = m.group(0)
     alt, rel = _attr(tag, 'alt'), _attr(tag, 'src')
-    cap = '<figcaption>%s</figcaption>' % alt if alt else ''
+    cap = '' if SIN_PIE else ('<figcaption>%s</figcaption>' % alt if alt else '')
     ext = os.path.splitext(rel)[1].lower()
-    if not os.path.exists(rel):
+    full = os.path.join(BASE, rel)
+    if not os.path.exists(full):
         stats['falta'].append(rel)
         return ('<figure class="captura"><div class="hueco">'
                 'Imagen pendiente<br>%s</div>%s</figure>' % (rel, cap))
     if ext == '.svg':
-        svg = io.open(rel, encoding='utf-8').read()
+        svg = io.open(full, encoding='utf-8').read()
         svg = re.sub(r'<\?xml[^>]*\?>', '', svg).strip()
         svg = re.sub(r'(<svg\b[^>]*?)\s+width="[^"]*"', r'\g<1>', svg, count=1)
         svg = re.sub(r'(<svg\b[^>]*?)\s+height="[^"]*"', r'\g<1>', svg, count=1)
         stats['svg'] += 1
         return '<div class="figura">%s</div>' % svg
-    data = base64.b64encode(io.open(rel, 'rb').read()).decode('ascii')
+    data = base64.b64encode(io.open(full, 'rb').read()).decode('ascii')
     stats['raster'] += 1
     return ('<figure class="captura"><img src="data:%s;base64,%s" alt="%s">%s'
             '</figure>' % (MIME.get(ext, 'image/png'), data,
